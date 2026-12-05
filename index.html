@@ -822,9 +822,15 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
     <p class="aviso">Quem entra nesta base. <b>Substituto</b>: faz tudo o que o principal faz (só o dono da base nomeia). <b>Membro da equipe</b>: vê todas as obras e edita aquelas em que for fiscal. <b>Leitor</b>: vê todas as obras, sem editar. <b>Externo (contratada)</b>: vê só as obras em que estiver na equipe. Quem é <b>fiscal</b> ou <b>contratada</b> de cada obra se define no quadro <b>Equipe da obra</b>, em Dados da obra. O site compartilha o arquivo da base no Drive com cada e-mail, e o Google envia o convite.</p>
     <p class="aviso warn" id="acPend" hidden></p>
     <table class="ac-t"><thead><tr><th>Usuário</th><th>Tipo na base</th><th>Obras em que atua</th><th></th></tr></thead><tbody id="acTb"></tbody></table>
-    <div class="vadd"><input class="in" id="acNovoE" type="email" placeholder="fulano@gmail.com"><select class="in" id="acNovoR" style="max-width:230px"><option value="membro">Membro da equipe</option><option value="leitor">Leitor</option><option value="externo">Externo (contratada)</option><option value="substituto">Substituto</option></select><button type="button" class="btn" id="acAdd">Liberar acesso</button></div>
+    <p class="sub" style="margin:12px 0 6px"><b>Fiscais e contratada</b> são cadastrados em cada obra, no quadro <b>Equipe da obra</b> (Dados da obra); o site libera o acesso à base automaticamente. Aqui, adicione só <b>substitutos</b> e <b>leitores</b>.</p><div class="vadd"><input class="in" id="acNovoE" type="email" placeholder="fulano@gmail.com"><select class="in" id="acNovoR" style="max-width:230px"><option value="leitor">Leitor</option><option value="substituto">Substituto</option></select><button type="button" class="btn" id="acAdd">Liberar acesso</button></div>
     <p class="sub" id="acMsg"></p>
    </div>
+   </div>
+   <div id="bxBloco" hidden>
+    <h3 style="margin:22px 0 8px">Excluir esta base</h3>
+    <p class="aviso">Só o dono da base vê esta opção. O arquivo da base <b id="bxNome"></b> vai para a lixeira do seu Google Drive, de onde pode ser recuperado por 30 dias; depois disso, some de vez. Quem tinha acesso deixa de vê-la. Antes, se quiser, use <b>Exportar backup</b> no rodapé.</p>
+    <div class="vadd"><input class="in" id="bxConf" placeholder="Digite o nome da base para confirmar" autocomplete="off"><button type="button" class="del" id="bxGo" disabled>Excluir a base</button></div>
+    <p class="sub" id="bxMsg"></p>
    </div>
    <div id="admBloco" hidden>
     <h3 style="margin:22px 0 8px">Quem pode criar bases (administração do site)</h3>
@@ -1295,7 +1301,7 @@ function pintaApur(){const dt=$('dData').value,tr=$('dTrab').checked,ant=APUR;AP
 function editaDia(id){CCM=RO()&&escreveCC(OBRA);if(RO()&&!CCM)return;let dt0='';if(id&&id.startsWith('cc:')){dt0=id.slice(3);id=null}
  const d=id?DADOS.diarios.find(x=>x.id===id):null;DED=id;
  $('dDiaT').textContent=d?'Diário de '+dtBR(d.data):'Novo registro do diário';
- $('dData').value=d?d.data:(dt0||hojeISO());$('dCm').value=(d&&d.clima&&d.clima.m)||'Bom';$('dCt').value=(d&&d.clima&&d.clima.t)||'Bom';
+ $('dData').value=d?d.data:(dt0||primeiroSemDiario(OBRA,CCM));if(!d&&!dt0&&$('dData').value!==hojeISO())$('dDiaT').textContent='Novo registro do diário — primeiro dia sem registro';$('dCm').value=(d&&d.clima&&d.clima.m)||'Bom';$('dCt').value=(d&&d.clima&&d.clima.t)||'Bom';
  $('dOc').value=d?d.ocorr||'':'';$('dCf').value=d?d.comFisc||'':'';$('dCc').value=ccDe(OBRA,d?d.data:(dt0||hojeISO()),d);
  $('dTrab').checked=d?d.trabalhado!==false:true;$('dAc').value=d&&d.acidente&&d.acidente.houve?'sim':'nao';$('dAcD').value=d&&d.acidente?d.acidente.desc||'':'';$('dAcDL').hidden=$('dAc').value!=='sim';
  CCM=RO()&&escreveCC(OBRA);if(d){EF=efDe(OBRA,d).map(x=>({...x}));EQ=eqDe(OBRA,d).map(x=>({...x}));$('dCopia').hidden=true}else copiaAnterior();
@@ -1952,7 +1958,7 @@ const souPrincipal=()=>!window.BASE_RO&&(typeof window.souPrincipal==='function'
 let ADM=false;
 function pintaCtBtn(){const b=$('cfgBtn');b.hidden=!(souPrincipal()||ADM);if(b.hidden&&$('ct').open)$('ct').close();
  if(window.AdminSite&&!pintaCtBtn.feito){pintaCtBtn.feito=1;AdminSite.pode().then(v=>{ADM=!!v;if(ADM)pintaCtBtn()}).catch(()=>{})}}
-$('cfgBtn').onclick=()=>{if(!souPrincipal()&&!ADM)return;const ok=!!(window.Acessos&&Acessos.pode());$('acBloco').hidden=!souPrincipal();$('acSem').hidden=ok;$('acCom').hidden=!ok;$('acMsg').textContent='';$('admBloco').hidden=!ADM;$('ct').showModal();if(ok)acListar();if(ADM)admAbrir()};
+$('cfgBtn').onclick=()=>{if(!souPrincipal()&&!ADM)return;{const bi=typeof window.baseInfo==='function'?window.baseInfo():null,dono=typeof window.souDono==='function'&&window.souDono()&&!!bi;$('bxBloco').hidden=!dono;if(dono){$('bxNome').textContent=bi.nome||'';$('bxConf').value='';$('bxMsg').textContent='';$('bxGo').disabled=true}}const ok=!!(window.Acessos&&Acessos.pode());$('acBloco').hidden=!souPrincipal();$('acSem').hidden=ok;$('acCom').hidden=!ok;$('acMsg').textContent='';$('admBloco').hidden=!ADM;$('ct').showModal();if(ok)acListar();if(ADM)admAbrir()};
 function acMsg(t,erro){$('acMsg').innerHTML=t?`<span class="${erro?'late':'ok'}">${esc(t)}</span>`:''}
 const ROLE_T={substituto:'writer',membro:'writer',externo:'writer',leitor:'reader'};
 function salvaUsuario(email,g){email=String(email||'').toLowerCase();if(!email)return;DADOS.usuarios=DADOS.usuarios||[];let u=usuarioDe(email);
@@ -2135,6 +2141,15 @@ $('adRF').onsubmit=e=>{e.preventDefault();if(RO())return;const o=DADOS.obras.fin
  $('dAdR').close();renderObra();Store.touch()};
 $('obImpl').addEventListener('change',e=>{if(e.target.id==='imMes'&&!$('imMed').dataset.mexido)$('imMed').value=e.target.value;if(e.target.id==='imMed')e.target.dataset.mexido='1'});
 
+/* excluir a base (só o dono do arquivo): vai para a lixeira do Drive */
+$('bxConf').addEventListener('input',()=>{const bi=window.baseInfo&&window.baseInfo();$('bxGo').disabled=!bi||$('bxConf').value.trim().toLowerCase()!==String(bi.nome||'').trim().toLowerCase()});
+$('bxGo').onclick=async()=>{$('bxGo').disabled=true;$('bxMsg').textContent='Excluindo…';try{try{await Store.flush()}catch(x){}await window.excluirBase()}catch(x){$('bxMsg').innerHTML='<span class="late">Não consegui excluir ('+esc(x.message||'erro')+').</span>';$('bxGo').disabled=false}};
+
+/* novo registro do diário: começa no dia mais antigo sem registro (ordem cronológica), contado do início da execução ou da implantação */
+function primeiroSemDiario(oid,cc){const o=DADOS.obras.find(x=>x.id===oid),hj=hojeISO();if(!o||!o.inicio||hj<o.inicio)return hj;const I=implDe(o);
+ const ini=I?addDias(I.data,1):o.inicio,fim=hj,tem=new Set(cc?(DADOS.comunic||[]).filter(r=>r.obra===oid).map(r=>r.data):diariosDa(oid).map(d=>d.data));
+ for(let d=ini;d<=fim;d=addDias(d,1))if(!tem.has(d))return d;return hj}
+
 /* ===== Armazenamento: única porta para carregar e salvar =====
    Adaptador = { name, load(), save(dados) }. Sem login: este navegador (localStorage).
    Com login: o adaptador do Drive (abaixo) é ligado por Store.use() antes do boot. */
@@ -2221,6 +2236,7 @@ $('stFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)Store.
   <div id="lgEntrar">
    <p id="lgP">Entre com sua conta Google (Gmail). Os dados ficam num arquivo do Google Drive compartilhado entre os usuários do controle.</p>
    <button type="button" class="lg-btn" id="lgGo"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span id="lgGoT">Entrar com Google</span></button>
+   <button type="button" class="lg-lk" id="lgOutra" hidden>Entrar com outra conta</button>
    <button type="button" class="lg-btn" id="lgLocal" hidden style="margin-top:10px">Usar sem login (dados só neste navegador)</button>
   </div>
   <div id="lgBase" hidden>
@@ -2523,10 +2539,11 @@ $('lgGo').onclick=()=>signIn(null);
 $('lgLocal').onclick=()=>{user=null;enter(null)};
 $('lgAbrir').onclick=abrirPicker;
 $('lgCriar').onclick=criarBase;
+window.excluirBase=async()=>{if(!user||!base||!ehDono())throw new Error('Só o dono da base pode excluí-la.');await api(DRV+encodeURIComponent(base.id)+'?supportsAllDrives=true',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});try{localStorage.removeItem(ck());localStorage.removeItem(ck()+'_pend');localStorage.removeItem(HB+'_'+user.sub)}catch(e){}base=null;try{sessionStorage.setItem(TR,'1');const ss=JSON.parse(sessionStorage.getItem(SS)||'null');if(ss){ss.base=null;sessionStorage.setItem(SS,JSON.stringify(ss))}}catch(e){}location.reload()};
 window.trocarBase=async()=>{try{await Store.flush()}catch(e){}try{sessionStorage.setItem(TR,'1');const ss=JSON.parse(sessionStorage.getItem(SS)||'null');if(ss){ss.base=null;sessionStorage.setItem(SS,JSON.stringify(ss))}}catch(e){}location.reload()};
 $('lgSair2').onclick=()=>{try{localStorage.removeItem(H);sessionStorage.removeItem(SS)}catch(e){}location.reload()};
 const h=readHint();
-if(CID&&h&&h.email){$('lgGoT').textContent='Continuar como '+h.email;$('lgGo').onclick=()=>signIn(h.email)}
+if(CID&&h&&h.email){$('lgGoT').textContent='Continuar como '+h.email;$('lgGo').onclick=()=>signIn(h.email);$('lgOutra').hidden=false;$('lgOutra').onclick=()=>{try{localStorage.removeItem(H)}catch(e){}$('lgGoT').textContent='Entrar com Google';$('lgGo').onclick=()=>signIn(null);$('lgOutra').hidden=true;signIn(null)}}
 window.CFAuth={
  ready(cb){startCb=cb;if(started)cb()},
  /* [Robô Auditor] token de acesso do usuário logado, usado pela aba Análise Preliminar */
