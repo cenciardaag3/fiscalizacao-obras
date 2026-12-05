@@ -505,6 +505,8 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 .impl-t table{margin:0}.impl-t thead th{position:sticky;top:0;background:var(--sf);z-index:1}
 .impl-t .in.qm{max-width:130px}
 .impl-c{border-color:var(--g);box-shadow:inset 4px 0 0 var(--g)}
+@media (min-width:701px){#siteNav{padding:12px 32px 12px 22px}}
+#siteNav .nv-tabs{display:none!important}
 #obVoltaImpl[hidden]{display:none}
 .impl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}.impl-bar .sp{flex:1}
 @media (max-width:900px){.impl-f .g3{grid-template-columns:1fr 1fr}}
@@ -850,7 +852,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 
 <script>
 /* ===== Identidade do app ===== */
-const APP={id:'acomp-obras',nome:'Fiscalização de Obras Públicas',arquivo:'acompanhamento-obras.json',versao:'Versão 0.0.1 - 16/11/2026'};
+const APP={id:'acomp-obras',nome:'Fiscalização de Obras Públicas',arquivo:'acompanhamento-obras.json',versao:'Versão 0.0.2 - 05/12/2026'};
 document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Utilitários ===== */
