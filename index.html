@@ -508,7 +508,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 .imp-arq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.imp-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin:8px 0 4px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}.imp-map label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700}@media (max-width:700px){.imp-map{grid-template-columns:1fr 1fr}}
 @media (min-width:701px){#siteNav{padding:12px 32px 12px 22px}}
 #siteNav .nv-tabs{display:none!important}
-#siteNav{position:sticky}#hdBase{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:8px;max-width:40vw;border:1px solid var(--ln);background:var(--bg);border-radius:999px;padding:6px 16px;font:inherit;color:var(--tx);cursor:pointer;white-space:nowrap;overflow:hidden}#hdBase span{font-size:11px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}#hdBase b{font-size:15px;overflow:hidden;text-overflow:ellipsis}#hdBase:hover{background:var(--n)}#hdBase[hidden]{display:none}
+#siteNav{position:sticky}#hdBase{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;max-width:42vw;border:1px solid transparent;background:var(--gs);color:var(--g);border-radius:999px;padding:7px 20px;font:inherit;color:var(--tx);cursor:pointer;white-space:nowrap;overflow:hidden}#hdBase span{font-size:11px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}#hdBase b{font-size:17px;font-weight:800;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis}#hdBase:hover{border-color:var(--g)}#hdBase[hidden]{display:none}
 @media (max-width:900px){#hdBase{display:none}}
 #obVoltaImpl[hidden]{display:none}
 .impl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}.impl-bar .sp{flex:1}
@@ -558,7 +558,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
  <div class="ob-top"><div><h1 id="obNome"></h1><p class="lead" id="obLocal" style="margin:6px 0 0"></p></div><button type="button" class="btn sm" id="obVoltaImpl" data-impl="volta" title="Voltar ao quadro de implantação, em Dados da obra" hidden>← Voltar</button></div>
  <div class="kp4" id="obKpi"></div>
  <section data-sbp="crono" hidden>
-  <div class="tb"><input class="in" id="crBusca" placeholder="Buscar serviço do orçamento (código ou descrição) — destaca as tarefas que o contêm"><span class="sub" id="crBi">Clique numa tarefa para ver os serviços e quantitativos.</span><span class="sp"></span><span class="lg-lb"><i></i> Linha de base</span><button type="button" class="btn" id="crLb">Linha de base…</button><button type="button" class="btn pri" id="crNova" data-ed>+ Nova tarefa</button></div>
+  <div class="tb"><input class="in" id="crBusca" placeholder="Buscar serviço do orçamento (código ou descrição) — destaca as tarefas que o contêm"><span class="sub" id="crBi">Clique numa tarefa para ver os serviços e quantitativos.</span><span class="sp"></span><span class="lg-lb"><i></i> Linha de base</span><button type="button" class="btn" id="crLb">Linha de base…</button><button type="button" class="btn" id="crGer" data-ed title="Monta as tarefas a partir dos grupos do orçamento e, se houver, do cronograma físico-financeiro">Gerar cronograma básico…</button><button type="button" class="btn pri" id="crNova" data-ed>+ Nova tarefa</button></div>
   <div class="gt-w"><table class="gt" id="gt"></table></div>
   <p class="sub" style="margin-top:10px">Valores com administração local diluída nas tarefas a partir da mobilização; tarefas da pré-obra não recebem administração local. Cada tarefa é distribuída por igual entre o mês de início e o de fim. A linha fina acima de cada barra é a linha de base (planejado inicialmente).</p>
  </section>
@@ -758,6 +758,23 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
    <p class="sub" id="adInfo"></p><div id="adDif"></div><p class="err" id="adErr"></p>
   </div>
   <div class="df"><button type="button" class="btn" data-fecha>Cancelar</button><button type="submit" class="btn pri" id="adOk" disabled>Registrar aditivo</button></div>
+ </form>
+</dialog>
+<dialog id="dGer" class="lg" aria-labelledby="dGerT">
+ <form method="dialog" autocomplete="off" novalidate>
+  <div class="dh"><h2 id="dGerT">Gerar cronograma básico</h2><button type="button" class="pn-x" data-fecha aria-label="Fechar">×</button></div>
+  <div class="dc">
+   <p class="aviso">Monta as tarefas juntando os serviços do orçamento pelos <b>grupos</b> da planilha (etapas, subetapas ou grupos), cada tarefa já vinculada aos seus serviços. Com o <b>cronograma físico-financeiro (CFF)</b> em PDF, os meses de cada tarefa vêm dele; uma subetapa feita em meses separados vira tarefas separadas, repartindo os serviços na proporção do CFF. Sem o CFF, as datas seguem uma sequência típica de obra ao longo do prazo. Depois, revise e detalhe à vontade.</p>
+   <div class="imp-arq"><button type="button" class="btn" id="gerCffB">Escolher o CFF (PDF)…</button><input type="file" id="gerCff" accept=".pdf" hidden><span class="sub" id="gerCffN"></span></div>
+   <p class="sub" id="gerCffConf" style="margin:0 0 8px"></p>
+   <div class="imp-map" style="grid-template-columns:repeat(3,minmax(0,1fr))"><label>Nível das tarefas<select class="in" id="gerNivel"><option value="auto">Automático (perto do nº ao lado)</option><option value="1">Etapas (01, 02…)</option><option value="2">Subetapas (01.02, 01.03…)</option><option value="3">Grupos do orçamento (01.02.100…)</option></select></label>
+    <label>Número de tarefas desejado (aprox.)<input class="in" type="number" min="5" max="300" id="gerAlvo" value="50"></label>
+    <label style="flex-direction:row;align-items:center;gap:8px;font-weight:600"><input type="checkbox" id="gerLb"> Registrar como linha de base</label></div>
+   <p class="sub" id="gerSub" hidden><label><input type="checkbox" id="gerSubst"> Substituir as <b id="gerSubT"></b> tarefa(s) atuais (as apurações já lançadas nos diários para elas deixam de valer)</label></p>
+   <div id="gerPrev"></div>
+   <p class="err" id="gerErr"></p>
+  </div>
+  <div class="df"><button type="button" class="btn" data-fecha>Cancelar</button><button type="button" class="btn pri" id="gerOk">Gerar tarefas</button></div>
  </form>
 </dialog>
 <dialog id="dAdR" aria-labelledby="dAdRT">
@@ -1039,7 +1056,7 @@ function pintaPerfil(){migraAcessos();const p=perfil(),r=document.documentElemen
  const pp=OBRA?papelObra(OBRA):p,tp=tipoDe(EU());
  const lbl=OBRA?(pp==='principal'?(tp==='substituto'?'Substituto':''):pp==='fiscal'?'Fiscal desta obra':pp==='contratada'?'Contratada desta obra':'Só leitura nesta obra'):(p==='principal'?(tp==='substituto'?'Substituto':''):tp?TIPOS[tp]:'');t.textContent=lbl;t.hidden=!lbl||(!!window.BASE_RO&&pp!=='principal')
  pintaBase()}
-function pintaBase(){const b=typeof window.baseInfo==='function'?window.baseInfo():null;{let h=$('hdBase');if(!h){h=document.createElement('button');h.type='button';h.id='hdBase';h.title='Base de dados em uso — clique para trocar';h.onclick=()=>{if(typeof window.trocarBase==='function')window.trocarBase()};const n=$('siteNav');if(n)n.appendChild(h)}h.hidden=!b;if(b)h.innerHTML='<span>Base</span><b>'+esc(b.nome||'—')+'</b>'}let el=$('stBase');
+function pintaBase(){const b=typeof window.baseInfo==='function'?window.baseInfo():null;{let h=$('hdBase');if(!h){h=document.createElement('button');h.type='button';h.id='hdBase';h.title='Base de dados em uso — clique para trocar';h.onclick=()=>{if(typeof window.trocarBase==='function')window.trocarBase()};const n=$('siteNav');if(n)n.appendChild(h)}h.hidden=!b;if(b)h.innerHTML='<b>'+esc(b.nome||'—')+'</b>'}let el=$('stBase');
  if(!b){if(el)el.hidden=true;return}
  if(!el){el=document.createElement('button');el.type='button';el.id='stBase';el.title='Trocar de base';el.onclick=()=>{if(typeof window.trocarBase==='function')window.trocarBase()};const s=$('stBar');if(s)s.insertBefore(el,$('stEx'))}
  el.hidden=false;el.textContent='Base: '+(b.nome||'—')+' · trocar'}
@@ -1708,9 +1725,9 @@ function renderGanttObras(L){const el=$('obGantt');const O=L.filter(o=>o.inicio)
 $('obGantt').addEventListener('click',e=>{const b=e.target.closest('[data-gab]');if(b)return abrirObra(b.dataset.gab);const r=e.target.closest('[data-gx]');if(!r)return;GEXP=GEXP===r.dataset.gx?null:r.dataset.gx;renderObras()});
 
 /* ===== Aditivos: importa a nova planilha, aponta as diferenças e o fiscal corrige pontualmente ===== */
-function lePlanilhaTx(tx){const L=[],ign=[];String(tx||'').split(/\r?\n/).forEach((ln,n)=>{if(!ln.trim())return;const c=ln.split('\t').map(x=>x.trim());
- if(c.length<6){ign.push(n+1);return}const qtd=lerNum(c[3]),pu=lerNum(c[4]),tot=lerNum(c[5]);if(!c[0]||!Number.isFinite(qtd)||!Number.isFinite(tot)){ign.push(n+1);return}
- L.push({cod:c[0],desc:c[1],un:c[2],qtd,pu:Number.isFinite(pu)?pu:tot/(qtd||1),total:tot,adm:/administra[cç][aã]o local/i.test(c[1])})});const vis={},dup=[];L.forEach(i=>{const k=i.cod;vis[k]=(vis[k]||0)+1;if(vis[k]>1){i.cod=k+' ('+vis[k]+')';dup.push(i.cod)}});return{L,ign,dup}}
+function lePlanilhaTx(tx){const L=[],ign=[],G={};String(tx||'').split(/\r?\n/).forEach((ln,n)=>{if(!ln.trim())return;const c=ln.split('\t').map(x=>x.trim());
+ if(c.length<6){if(c[0]&&c[1]&&/^\d/.test(c[0]))G[c[0]]=c[1];ign.push(n+1);return}const qtd=lerNum(c[3]),pu=lerNum(c[4]),tot=lerNum(c[5]);if(!c[0]||!Number.isFinite(qtd)||!Number.isFinite(tot)){if(c[0]&&c[1]&&!Number.isFinite(qtd))G[c[0]]=c[1];ign.push(n+1);return}
+ L.push({cod:c[0],desc:c[1],un:c[2],qtd,pu:Number.isFinite(pu)?pu:tot/(qtd||1),total:tot,adm:/administra[cç][aã]o local/i.test(c[1])})});const vis={},dup=[];L.forEach(i=>{const k=i.cod;vis[k]=(vis[k]||0)+1;if(vis[k]>1){i.cod=k+' ('+vis[k]+')';dup.push(i.cod)}});return{L,ign,dup,G}}
 const aditivosDa=oid=>(DADOS.aditivos||[]).filter(a=>a.obra===oid).sort((a,b)=>String(a.data).localeCompare(String(b.data))||String(a.alterado).localeCompare(String(b.alterado)));
 const r2=v=>Math.round(v*100)/100;
 function diffAditivo(oid,L){const I=itensDa(oid),M=new Map(I.map(i=>[String(i.cod),i])),R=[],vis=new Set();
@@ -1931,12 +1948,12 @@ $('orBusca').oninput=$('orPend').onchange=()=>renderObra();
 /* Importar orçamento colando do Excel */
 let IMP=[];
 $('orImp').onclick=()=>{$('impTx').value='';IMP=[];$('impInfo').textContent='';$('impPrev').hidden=true;$('impErr').textContent='';$('impOk').disabled=true;$('dImp').showModal()};
-$('impTx').oninput=()=>{const P=lePlanilhaTx($('impTx').value);IMP=P.L;const ign=P.ign;
+$('impTx').oninput=()=>{const P=lePlanilhaTx($('impTx').value);IMP=P.L;IMP_G=P.G;const ign=P.ign;
  const tot=IMP.reduce((s,i)=>s+i.total,0);
  $('impInfo').innerHTML=IMP.length?`<b>${IMP.length}</b> serviço(s) lido(s), total ${brl(tot)}.${IMP.some(i=>i.adm)?' Administração local identificada: '+IMP.filter(i=>i.adm).map(i=>esc(i.cod)).join(', ')+'.':' <span class="late">Nenhum item de administração local encontrado (descrição com "Administração local").</span>'}${ign.length?' Linhas ignoradas (grupos ou sem quantidade): '+ign.length+'.':''}${P.dup.length?' <span class="late">Códigos repetidos na planilha, diferenciados com o nº entre parênteses: '+P.dup.map(esc).join(', ')+'.</span>':''}${IMP_CONF?' '+IMP_CONF:''}`:'';
  $('impPrev').hidden=!IMP.length;$('impPrev').innerHTML=`<table><tbody>${IMP.slice(0,60).map(i=>`<tr><td>${esc(i.cod)}</td><td>${esc(i.desc.slice(0,70))}</td><td>${esc(i.un)}</td><td class="n">${num(i.qtd)}</td><td class="n">${num(i.total)}</td><td>${i.adm?'<span class="pill al">AL</span>':''}</td></tr>`).join('')}</tbody></table>`;
  $('impOk').disabled=!IMP.length};
-$('impF').onsubmit=e=>{e.preventDefault();if(!IMP.length)return;const t=agora();let n=0,a=0;
+$('impF').onsubmit=e=>{e.preventDefault();if(!IMP.length)return;const t=agora();let n=0,a=0;{const o=DADOS.obras.find(x=>x.id===OBRA);if(o&&IMP_G&&Object.keys(IMP_G).length){o.grupos=Object.assign({},o.grupos||{},IMP_G);o.alterado=t}}
  IMP.forEach(x=>{const id=OBRA+'|'+x.cod,i=DADOS.itens.find(y=>y.id===id);if(i){Object.assign(i,x,{alterado:t});a++}else{DADOS.itens.push(Object.assign({id,obra:OBRA},x,{alterado:t}));n++}delete DADOS.excluidas[id]});
  $('dImp').close();renderObra();renderObras();Store.touch();Store_msg(`Orçamento importado: ${n} item(ns) novo(s), ${a} atualizado(s).`)};
 function Store_msg(t){const e=$('stMsg');if(e){e.textContent=t;e.className=''}}
@@ -2106,8 +2123,79 @@ async function lePdfOrcamento(pdf){
   const desc=[...acima,a.c.desc||'',...abaixo].join(' ').replace(/\s+/g,' ').replace(/\s+,/g,',').trim();
   const q=num(a.c.qt),pu=num(a.c.pu),to=num(a.c.tot);
   if(Number.isFinite(q)&&Number.isFinite(to)&&a.c.und){out.push({cod:a.c.item,desc,un:a.c.und,qtd:q,pu:Number.isFinite(pu)?pu:to/(q||1),total:to,codRef:[a.c.cod,a.c.ban].filter(Boolean).join(' · ')});soma+=to}
-  else grupos.push(a.c.item)});
- return{L:out,grupos:grupos.length,soma:Math.round(soma*100)/100,totalPdf}}
+  else grupos.push({cod:a.c.item,desc,y:a.y,p:a.p})});
+ return{L:out,G:grupos,grupos:grupos.length,soma:Math.round(soma*100)/100,totalPdf}}
+/* ===== Ler o cronograma físico-financeiro (CFF) em PDF — formato SERINFRA (05/12) =====
+   Cabeçalho: Item · Descrição · Total Por Etapa · 30 DIAS · 60 DIAS …; cada etapa/subetapa tem uma linha de % acima do código e uma de R$ abaixo. */
+async function leCffPdf(pdf){
+ const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const reCod=/^\d{1,3}(\.\d{1,3})*$/,num=s=>+String(s).replace(/\./g,'').replace(',','.');
+ const out=[],por={};let per=null,totCol=null;
+ for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),tc=await pg.getTextContent();
+  const it=tc.items.filter(i=>String(i.str).trim()).map(i=>({s:String(i.str).replace(/\s+/g,' ').trim(),x:i.transform[4],y:i.transform[5],w:i.width}));
+  it.sort((a,b)=>b.y-a.y||a.x-b.x);const L=[];it.forEach(i=>{const l=L.find(l=>Math.abs(l.y-i.y)<2.2);if(l)l.it.push(i);else L.push({y:i.y,it:[i]})});
+  L.forEach(l=>l.it.sort((a,b)=>a.x-b.x));
+  const H=L.find(l=>l.it.some(i=>/\d+\s*dias/.test(nrm(i.s)))&&l.it.some(i=>/total/.test(nrm(i.s))));
+  if(H){per=H.it.filter(i=>/\d+\s*dias/.test(nrm(i.s))).map(i=>({c:i.x+i.w/2,r:i.x+i.w,d:parseInt(i.s,10)}));const t=H.it.find(i=>/total/.test(nrm(i.s)));totCol={c:t.x+t.w/2,r:t.x+t.w}}
+  if(!per)continue;const yH=H?H.y:Infinity,xDesc=(H&&(H.it.find(i=>/descri/.test(nrm(i.s)))||{}).x)||totCol.c-60;
+  const cods=[],vals=[];it.forEach(i=>{if(i.y>=yH-0.3)return;if(reCod.test(i.s)&&i.x<xDesc)cods.push(i);else if(/^-?[\d.]+,\d{2}$/.test(i.s))vals.push(i)});
+  const nomeDe=c=>it.filter(i=>Math.abs(i.y-c.y)<0.8&&i.x>c.x+c.w&&i.x<totCol.c-(totCol.r-totCol.c)-2&&!/^-?[\d.,%]+$/.test(i.s)).map(i=>i.s).join(' ').trim();
+  cods.forEach(c=>{if(!por[c.s]){por[c.s]={cod:c.s,nome:nomeDe(c),total:null,meses:new Array(per.length).fill(0),_y:c.y,_p:p};out.push(por[c.s])}});
+  const deP=out.filter(o=>o._p===p);
+  vals.forEach(v=>{let best=null,bd=Infinity;deP.forEach(o=>{const d=o._y-v.y;if(d>0&&d<bd){bd=d;best=o}});/* o valor em R$ fica logo abaixo do código */
+   if(!best||bd>6)return;const r=v.x+v.w,cx=v.x+v.w/2;let q=null,qd=Infinity;[{k:'t',...totCol},...per.map((z,j)=>({k:j,...z}))].forEach(z=>{const d=Math.min(Math.abs(z.r-r),Math.abs(z.c-cx));if(d<qd){qd=d;q=z}});
+   if(!q)return;if(q.k==='t')best.total=num(v.s);else best.meses[q.k]+=num(v.s)})}
+ out.forEach(o=>{if(o.total==null)o.total=o.meses.reduce((s,v)=>s+v,0);delete o._y;delete o._p});
+ if(!per)return{erro:'Não achei o cabeçalho do cronograma (Item · Descrição · Total · 30 DIAS · 60 DIAS …).'};
+ const etapas=out.filter(e=>!e.cod.includes('.')),totalGeral=Math.round(etapas.reduce((s,e)=>s+(e.total||0),0)*100)/100;
+ return{linhas:out,periodos:per.map(q=>q.d),totalGeral}}
+
+/* ===== Gerar cronograma básico (05/12): tarefas a partir dos grupos do orçamento e, se houver, do cronograma físico-financeiro (CFF) ===== */
+let GER={cff:null};
+const segs=cod=>String(cod).split('.');
+const pref=(cod,k)=>segs(cod).slice(0,k).join('.');
+const FASES=[[/t[eé]cnic|projeto|estudo|sondag|planejamento|geotecn/i,0],[/preliminar|canteiro|mobiliza|tapume|placa de obra|instala[cç][oõ]es provis/i,1],[/demoli|remo[cç][aã]o|retirada/i,2],[/movimento de terra|escava|terraplen|aterro/i,3],[/funda[cç]|estaca|sapata|bloco/i,4],[/estrutur|concreto|f[oô]rma|armadura|met[aá]lic/i,5],[/alvenaria|veda[cç]|drywall|divis[oó]ri|parede/i,6],[/cobertura|telhad|impermeab/i,7],[/instala|el[eé]tric|hidr[aá]ul|sanit|esgoto|[aá]gua|pluvi|ar condicionado|ventila|mec[aâ]nic|inc[eê]ndio|gases|cabeamento|spda|alarme|l[oó]gica|supervis/i,8],[/revestim|reboco|embo[cç]|forro|piso|contrapiso|cer[aâ]mic|esquadri|porta|janela|vidr|bancada|lou[cç]a|metais/i,9],[/pintura|textura/i,10],[/paisag|urbaniz|paviment|cal[cç]ada/i,10],[/limpeza|as built|como constru|ensaio|teste|complementar|manual|comissionamento|entrega/i,11]];
+const faseDe=n=>{for(const [r,f] of FASES)if(r.test(n))return f;return 8};
+function nomeGrupo(o,cff,cod,itens){const r=cff&&cff.linhas.find(l=>l.cod===cod);if(r&&r.nome)return r.nome;const g=(o.grupos||{})[cod];if(g)return g;const i=itens[0];return i?i.desc.slice(0,60):cod}
+function blocosDe(meses){const B=[];let cur=null;meses.forEach((v,i)=>{if(v>0.004){if(cur&&cur.fim===i)cur.fim=i+1,cur.v+=v;else{cur={ini:i+1,fim:i+1,v};B.push(cur)}}});return B}
+function planoGer(o,c,cff,nivel,alvo){
+ const I=c.I.filter(i=>!i.adm),M=Math.max(1,(cff&&cff.periodos.length)||+o.prazoMeses||Math.ceil((+o.prazoDias||30)/30));
+ const cont=k=>new Set(I.map(i=>pref(i.cod,k))).size;
+ let k=+nivel;if(!(k>=1)){let best=2,bd=Infinity;[1,2,3].forEach(n=>{const d=Math.abs(cont(n)-alvo);if(d<bd){bd=d;best=n}});k=best}
+ const grupos=new Map();I.forEach(i=>{const g=pref(i.cod,k);if(!grupos.has(g))grupos.set(g,[]);grupos.get(g).push(i)});
+ const T=[];let sem=0;
+ grupos.forEach((its,g)=>{const nome=nomeGrupo(o,cff,g,its),e1=pref(g,1),pre=/servi[cç]os t[eé]cnic/i.test(nomeGrupo(o,cff,e1,its));
+  // meses: CFF do próprio grupo, senão do grupo-pai (subetapa, depois etapa)
+  let row=null;if(cff)for(let n=Math.min(k,2);n>=1&&!row;n--)row=cff.linhas.find(l=>l.cod===pref(g,n)&&l.total>0);
+  let B=row?blocosDe(row.meses):[];
+  if(!B.length){if(cff)sem++;const f=faseDe(nome+' '+nomeGrupo(o,cff,e1,its)),ini=Math.min(M,1+Math.round(f/11*(M-1)*0.85)),fim=Math.min(M,ini+Math.max(1,Math.round(M*0.3))-1);B=[{ini,fim,v:1}]}
+  const tot=B.reduce((s,b)=>s+b.v,0);let acc=0;
+  B.forEach((b,j)=>{const share=j===B.length-1?100-acc:Math.round(b.v/tot*10000)/100;acc+=share;
+   T.push({cod:g+(B.length>1?'-'+(j+1):''),nome:nome+(B.length>1?` (${j+1}ª etapa)`:''),ini:b.ini,fim:b.fim,preObra:pre,itens:its,share,valor:its.reduce((s,i)=>s+(i.total||0),0)*share/100})})});
+ T.sort((a,b)=>a.ini-b.ini||a.fim-b.fim||String(a.cod).localeCompare(String(b.cod),'pt-BR',{numeric:true}));
+ return{T,nivel:k,M,semCff:sem,itens:I.length}}
+function pintaGer(){const o=DADOS.obras.find(x=>x.id===OBRA),c=calc(OBRA);if(!c.I.length){$('gerPrev').innerHTML='<p class="late">Importe antes o orçamento (aba Orçamento).</p>';$('gerOk').disabled=true;return}
+ const P=planoGer(o,c,GER.cff,$('gerNivel').value,+$('gerAlvo').value||50);GER.P=P;const nt=tarefasDa(OBRA).length;
+ $('gerSub').hidden=nt===0;$('gerSubT').textContent=nt;
+ $('gerOk').disabled=nt>0&&!$('gerSubst').checked;
+ $('gerPrev').innerHTML=`<p class="sub" style="margin:0 0 8px"><b>${P.T.length}</b> tarefa(s) a partir de <b>${P.itens}</b> serviço(s) do orçamento (nível ${P.nivel}: ${P.nivel===1?'etapas':P.nivel===2?'subetapas':'grupos'}), em ${P.M} mês(es). A administração local não vira tarefa: é diluída nas tarefas.${P.semCff?` <span class="late">${P.semCff} grupo(s) sem linha no CFF receberam datas pela sequência típica de obra.</span>`:''}</p>
+ <div class="tw" style="max-height:300px"><table class="vt"><thead><tr><th>Tarefa</th><th>Nome</th><th class="n">Serviços</th><th class="n">Valor</th><th>Meses</th></tr></thead><tbody>${P.T.map(t=>`<tr><td>${esc(t.cod)}</td><td>${esc(t.nome)}${t.preObra?' <span class="pill">pré-obra</span>':''}</td><td class="n">${t.itens.length}${t.share<100?` <span class="sub">(${num(t.share,1)}%)</span>`:''}</td><td class="n">${brl(t.valor)}</td><td>${t.ini===t.fim?t.ini:t.ini+' a '+t.fim}</td></tr>`).join('')}</tbody></table></div>`}
+$('crGer').onclick=()=>{if(RO())return;GER={cff:null};$('gerCffN').textContent='';$('gerCffConf').innerHTML='';$('gerNivel').value='auto';$('gerAlvo').value=50;$('gerLb').checked=false;$('gerSubst').checked=false;$('gerErr').textContent='';$('dGer').showModal();pintaGer()};
+$('gerCffB').onclick=()=>$('gerCff').click();
+$('gerCff').onchange=async()=>{const f=$('gerCff').files[0];$('gerCff').value='';if(!f)return;$('gerCffN').textContent='Lendo '+f.name+'…';$('gerErr').textContent='';
+ try{await carregaPdfJs();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const R=await leCffPdf(pdf);
+  if(R.erro){$('gerCffN').textContent='';$('gerErr').textContent=R.erro;return}R.linhas=R.linhas.filter(l=>l.total>0&&l.nome);GER.cff=R;$('gerCffN').textContent=f.name+' · '+R.linhas.length+' etapa(s)/subetapa(s) · '+R.periodos.length+' mês(es)';
+  const c=calc(OBRA),dif=Math.abs(R.totalGeral-c.total);$('gerCffConf').innerHTML=c.total?(dif<0.05?`<span class="ok">O total do CFF (${brl(R.totalGeral)}) bate com o orçamento.</span>`:`<span class="late">O total do CFF (${brl(R.totalGeral)}) difere do orçamento (${brl(c.total)}).</span>`):'';
+  $('gerLb').checked=!((DADOS.obras.find(x=>x.id===OBRA)||{}).linhasBase||[]).length;pintaGer()}
+ catch(e){$('gerCffN').textContent='';$('gerErr').textContent='Não consegui ler o PDF: '+(e.message||e)}};
+$('dGer').addEventListener('change',e=>{if(['gerNivel','gerAlvo','gerSubst'].includes(e.target.id))pintaGer()});
+$('gerAlvo').addEventListener('input',()=>{if($('gerNivel').value==='auto')pintaGer()});
+$('gerOk').onclick=()=>{if(RO()||!GER.P)return;const o=DADOS.obras.find(x=>x.id===OBRA),t=agora(),velhas=tarefasDa(OBRA);
+ if(velhas.length){if(!$('gerSubst').checked)return;velhas.forEach(x=>excluir('tarefas',x.id))}
+ const novas=GER.P.T.map(x=>({id:OBRA+'|'+novoId('t'),obra:OBRA,cod:x.cod,nome:x.nome,frente:'',ini:x.ini,fim:x.fim,preObra:x.preObra,pred:'',ev:'',obs:GER.cff?'Gerada a partir do cronograma físico-financeiro':'Gerada a partir do orçamento',vinc:x.itens.map(i=>({item:i.id,pct:x.share})),alterado:t}));
+ DADOS.tarefas.push(...novas);
+ if($('gerLb').checked){const tar={};novas.forEach(x=>tar[x.id]={ini:x.ini,fim:x.fim});o.linhasBase=(o.linhasBase||[]).concat([{em:t,autor:EU()||'—',motivo:GER.cff?'Cronograma físico-financeiro do contrato (tarefas geradas)':'Tarefas geradas a partir do orçamento',tarefas:tar}]);o.alterado=t}
+ $('dGer').close();renderObra();renderObras();Store.touch();Store_msg(novas.length+' tarefa(s) gerada(s). Revise nomes, meses e vínculos no Cronograma executivo.')};
 
 /* ===== Implantação de obra já em execução (04/12): retrato na última medição feita fora da página ===== */
 let IMPL_ED=false,IMPL_SV=null;
@@ -2209,7 +2297,7 @@ function primeiroSemDiario(oid,cc){const o=DADOS.obras.find(x=>x.id===oid),hj=ho
  for(let d=ini;d<=fim;d=addDias(d,1))if(!tem.has(d))return d;return hj}
 
 /* importar orçamento de planilha (.xlsx/.xls/.csv) — SheetJS carregado sob demanda; gera as linhas no formato da colagem */
-let IMPWB=null,IMPSH=null,IMP_CONF='';
+let IMPWB=null,IMPSH=null,IMP_CONF='',IMP_G={};
 function carregaX(src,t){return new Promise((ok,no)=>{if(t())return ok();const s=document.createElement('script');s.src=src;s.onload=()=>t()?ok():no(new Error('falhou'));s.onerror=()=>no(new Error('Não consegui carregar o leitor de planilhas (sem internet?).'));document.head.appendChild(s)})}
 const semAc=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
 const colL=i=>{let s='';i++;while(i>0){const r=(i-1)%26;s=String.fromCharCode(65+r)+s;i=Math.floor((i-1)/26)}return s};
@@ -2244,7 +2332,7 @@ $('impArq').onchange=async()=>{const f=$('impArq').files[0];$('impArq').value=''
  if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){$('impMap').hidden=true;try{await carregaPdfJs();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const R=await lePdfOrcamento(pdf);
    if(R.erro||!R.L.length){$('impArqN').textContent='';$('impErr').textContent=(R.erro||'Não encontrei linhas de serviço no PDF.')+' Se o PDF for digitalizado (imagem), use a planilha em Excel.';return}
    const t=v=>String(v).replace('.',',');IMP_CONF=R.totalPdf?(Math.abs(R.soma-R.totalPdf)<0.05?`<span class="ok">Conferência: a soma dos serviços (${brl(R.soma)}) bate com o total geral do PDF.</span>`:`<span class="late">Atenção: a soma dos serviços (${brl(R.soma)}) difere do total geral do PDF (${brl(R.totalPdf)}). Confira antes de importar.</span>`):'';
-   $('impTx').value=R.L.map(x=>[x.cod,x.desc,x.un,t(x.qtd),t(x.pu),t(x.total)].join('\t')).join('\n');$('impArqN').textContent=f.name+' · '+pdf.numPages+' página(s)';$('impTx').dispatchEvent(new Event('input'))}
+   $('impTx').value=R.G.map(g=>[g.cod,g.desc,'','','',''].join('\t')).concat(R.L.map(x=>[x.cod,x.desc,x.un,t(x.qtd),t(x.pu),t(x.total)].join('\t'))).join('\n');$('impArqN').textContent=f.name+' · '+pdf.numPages+' página(s)';$('impTx').dispatchEvent(new Event('input'))}
   catch(e){$('impArqN').textContent='';$('impErr').textContent='Não consegui ler o PDF: '+(e.message||e)}return}
  try{await carregaX('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>window.XLSX);IMPWB=XLSX.read(await f.arrayBuffer(),{type:'array'});
   const nome=IMPWB.SheetNames.find(n=>/sint|orc|planilha/i.test(semAc(n)))||IMPWB.SheetNames[0];$('impArqN').textContent=f.name;abreAba(nome)}
