@@ -8,5 +8,5 @@ window.CF_CONFIG = {
   emailPrincipal: 'obras.dfis3@gmail.com'
   /* Depois de criar o cadastro do site (Configurações › Quem pode criar bases), acrescente a vírgula
      no fim da linha acima e a linha que o site mostrar, por exemplo:
-  cadastroSite:   'ID_MOSTRADO_PELO_SITE' */
+  cadastroSite:   '1P2ctTPK1FvVE0EO7R7B6H-6HVM6UKtgR' */
 };
