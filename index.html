@@ -505,8 +505,11 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 .impl-t table{margin:0}.impl-t thead th{position:sticky;top:0;background:var(--sf);z-index:1}
 .impl-t .in.qm{max-width:130px}
 .impl-c{border-color:var(--g);box-shadow:inset 4px 0 0 var(--g)}
+.imp-arq{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:8px 0}.imp-map{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 12px;margin:8px 0 4px;padding:10px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}.imp-map label{display:flex;flex-direction:column;gap:4px;font-size:12.5px;font-weight:700}@media (max-width:700px){.imp-map{grid-template-columns:1fr 1fr}}
 @media (min-width:701px){#siteNav{padding:12px 32px 12px 22px}}
 #siteNav .nv-tabs{display:none!important}
+#siteNav{position:sticky}#hdBase{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:baseline;gap:8px;max-width:40vw;border:1px solid var(--ln);background:var(--bg);border-radius:999px;padding:6px 16px;font:inherit;color:var(--tx);cursor:pointer;white-space:nowrap;overflow:hidden}#hdBase span{font-size:11px;font-weight:800;color:var(--mu);text-transform:uppercase;letter-spacing:.06em}#hdBase b{font-size:15px;overflow:hidden;text-overflow:ellipsis}#hdBase:hover{background:var(--n)}#hdBase[hidden]{display:none}
+@media (max-width:900px){#hdBase{display:none}}
 #obVoltaImpl[hidden]{display:none}
 .impl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}.impl-bar .sp{flex:1}
 @media (max-width:900px){.impl-f .g3{grid-template-columns:1fr 1fr}}
@@ -549,7 +552,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
   <h6>Geral</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="dados" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><span>Dados da obra</span></button></div>
   <h6>Execução</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="diario" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6zM9 9h7M9 13h7M9 17h4"/></svg><span>Diário de obra</span></button><button type="button" role="tab" data-sb="crono" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M8 11h9M6 16h12M4 3v18"/></svg><span>Cronograma executivo</span></button><button type="button" role="tab" data-sb="pran" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span>Pranchas</span></button></div>
   <h6>Medição</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="orc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg><span>Orçamento</span></button><button type="button" role="tab" data-sb="bol" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11M14 9v11"/></svg><span>Boletim de medição</span></button><button type="button" role="tab" data-sb="rel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 12l2 2 4-4M8 17h8"/></svg><span>Relatório mensal</span></button></div>
-  <h6>Contrato</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="adit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Aditivos</span></button><button type="button" role="tab" data-sb="reaj" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg><span>Reajustes</span></button></div>
+  <h6>Alterações</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="adit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Aditivos</span></button><button type="button" role="tab" data-sb="reaj" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg><span>Reajustes</span></button></div>
   </div>
  </nav>
  <div class="ob-top"><div><h1 id="obNome"></h1><p class="lead" id="obLocal" style="margin:6px 0 0"></p></div><button type="button" class="btn sm" id="obVoltaImpl" data-impl="volta" title="Voltar ao quadro de implantação, em Dados da obra" hidden>← Voltar</button></div>
@@ -803,7 +806,10 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
  <form id="impF" method="dialog" autocomplete="off" novalidate>
   <div class="dh"><h2 id="dImpT">Importar orçamento</h2><button type="button" class="pn-x" data-fecha aria-label="Fechar">×</button></div>
   <div class="dc">
-   <p class="aviso">Copie do Excel as linhas de <b>serviço</b> da planilha sintética, nesta ordem de colunas: <b>Item · Descrição · Unidade · Quantidade · Preço unitário com BDI · Total</b>, e cole abaixo. Linhas de grupo (sem quantidade) são ignoradas. Itens com o mesmo código são atualizados; os vínculos das tarefas continuam.</p>
+   <p class="aviso">Escolha a <b>planilha orçamentária sintética</b> em <b>PDF</b> (com texto, não digitalizado), Excel (.xlsx, .xls) ou .csv: o site acha o cabeçalho e as colunas <b>Item · Descrição · Unidade · Quantidade · Preço unitário com BDI · Total</b>, e você confere antes de importar. Também dá para copiar as linhas do Excel e colar abaixo, nessa ordem de colunas. Linhas de grupo (sem quantidade) são ignoradas. Itens com o mesmo código são atualizados; os vínculos das tarefas continuam.</p>
+   <div class="imp-arq"><button type="button" class="btn" id="impArqB">Escolher arquivo (PDF, Excel ou .csv)…</button><input type="file" id="impArq" accept=".pdf,.xlsx,.xls,.xlsm,.csv,.ods" hidden><span class="sub" id="impArqN"></span></div>
+   <div id="impMap" class="imp-map" hidden></div>
+   <p class="sub" style="margin:10px 0 4px">Linhas lidas (ou cole aqui do Excel):</p>
    <textarea class="in" id="impTx" rows="9" placeholder="01.03.511.aa&#9;PROJETO EXECUTIVO DE ARQUITETURA&#9;m²&#9;241,85&#9;26,43&#9;6.392,09"></textarea>
    <p class="sub" id="impInfo"></p>
    <div class="prev" id="impPrev" hidden></div>
@@ -852,7 +858,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 
 <script>
 /* ===== Identidade do app ===== */
-const APP={id:'acomp-obras',nome:'Fiscalização de Obras Públicas',arquivo:'acompanhamento-obras.json',versao:'Versão 0.0.2 - 05/12/2026'};
+const APP={id:'acomp-obras',nome:'Fiscalização de Obras Públicas',arquivo:'acompanhamento-obras.json',versao:'Versão 0.0.3 - 05/12/2026'};
 document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Utilitários ===== */
@@ -1033,7 +1039,7 @@ function pintaPerfil(){migraAcessos();const p=perfil(),r=document.documentElemen
  const pp=OBRA?papelObra(OBRA):p,tp=tipoDe(EU());
  const lbl=OBRA?(pp==='principal'?(tp==='substituto'?'Substituto':''):pp==='fiscal'?'Fiscal desta obra':pp==='contratada'?'Contratada desta obra':'Só leitura nesta obra'):(p==='principal'?(tp==='substituto'?'Substituto':''):tp?TIPOS[tp]:'');t.textContent=lbl;t.hidden=!lbl||(!!window.BASE_RO&&pp!=='principal')
  pintaBase()}
-function pintaBase(){const b=typeof window.baseInfo==='function'?window.baseInfo():null;let el=$('stBase');
+function pintaBase(){const b=typeof window.baseInfo==='function'?window.baseInfo():null;{let h=$('hdBase');if(!h){h=document.createElement('button');h.type='button';h.id='hdBase';h.title='Base de dados em uso — clique para trocar';h.onclick=()=>{if(typeof window.trocarBase==='function')window.trocarBase()};const n=$('siteNav');if(n)n.appendChild(h)}h.hidden=!b;if(b)h.innerHTML='<span>Base</span><b>'+esc(b.nome||'—')+'</b>'}let el=$('stBase');
  if(!b){if(el)el.hidden=true;return}
  if(!el){el=document.createElement('button');el.type='button';el.id='stBase';el.title='Trocar de base';el.onclick=()=>{if(typeof window.trocarBase==='function')window.trocarBase()};const s=$('stBar');if(s)s.insertBefore(el,$('stEx'))}
  el.hidden=false;el.textContent='Base: '+(b.nome||'—')+' · trocar'}
@@ -1704,7 +1710,7 @@ $('obGantt').addEventListener('click',e=>{const b=e.target.closest('[data-gab]')
 /* ===== Aditivos: importa a nova planilha, aponta as diferenças e o fiscal corrige pontualmente ===== */
 function lePlanilhaTx(tx){const L=[],ign=[];String(tx||'').split(/\r?\n/).forEach((ln,n)=>{if(!ln.trim())return;const c=ln.split('\t').map(x=>x.trim());
  if(c.length<6){ign.push(n+1);return}const qtd=lerNum(c[3]),pu=lerNum(c[4]),tot=lerNum(c[5]);if(!c[0]||!Number.isFinite(qtd)||!Number.isFinite(tot)){ign.push(n+1);return}
- L.push({cod:c[0],desc:c[1],un:c[2],qtd,pu:Number.isFinite(pu)?pu:tot/(qtd||1),total:tot,adm:/administra[cç][aã]o local/i.test(c[1])})});return{L,ign}}
+ L.push({cod:c[0],desc:c[1],un:c[2],qtd,pu:Number.isFinite(pu)?pu:tot/(qtd||1),total:tot,adm:/administra[cç][aã]o local/i.test(c[1])})});const vis={},dup=[];L.forEach(i=>{const k=i.cod;vis[k]=(vis[k]||0)+1;if(vis[k]>1){i.cod=k+' ('+vis[k]+')';dup.push(i.cod)}});return{L,ign,dup}}
 const aditivosDa=oid=>(DADOS.aditivos||[]).filter(a=>a.obra===oid).sort((a,b)=>String(a.data).localeCompare(String(b.data))||String(a.alterado).localeCompare(String(b.alterado)));
 const r2=v=>Math.round(v*100)/100;
 function diffAditivo(oid,L){const I=itensDa(oid),M=new Map(I.map(i=>[String(i.cod),i])),R=[],vis=new Set();
@@ -1927,7 +1933,7 @@ let IMP=[];
 $('orImp').onclick=()=>{$('impTx').value='';IMP=[];$('impInfo').textContent='';$('impPrev').hidden=true;$('impErr').textContent='';$('impOk').disabled=true;$('dImp').showModal()};
 $('impTx').oninput=()=>{const P=lePlanilhaTx($('impTx').value);IMP=P.L;const ign=P.ign;
  const tot=IMP.reduce((s,i)=>s+i.total,0);
- $('impInfo').innerHTML=IMP.length?`<b>${IMP.length}</b> serviço(s) lido(s), total ${brl(tot)}.${IMP.some(i=>i.adm)?' Administração local identificada: '+IMP.filter(i=>i.adm).map(i=>esc(i.cod)).join(', ')+'.':' <span class="late">Nenhum item de administração local encontrado (descrição com "Administração local").</span>'}${ign.length?' Linhas ignoradas (grupos ou sem quantidade): '+ign.length+'.':''}`:'';
+ $('impInfo').innerHTML=IMP.length?`<b>${IMP.length}</b> serviço(s) lido(s), total ${brl(tot)}.${IMP.some(i=>i.adm)?' Administração local identificada: '+IMP.filter(i=>i.adm).map(i=>esc(i.cod)).join(', ')+'.':' <span class="late">Nenhum item de administração local encontrado (descrição com "Administração local").</span>'}${ign.length?' Linhas ignoradas (grupos ou sem quantidade): '+ign.length+'.':''}${P.dup.length?' <span class="late">Códigos repetidos na planilha, diferenciados com o nº entre parênteses: '+P.dup.map(esc).join(', ')+'.</span>':''}${IMP_CONF?' '+IMP_CONF:''}`:'';
  $('impPrev').hidden=!IMP.length;$('impPrev').innerHTML=`<table><tbody>${IMP.slice(0,60).map(i=>`<tr><td>${esc(i.cod)}</td><td>${esc(i.desc.slice(0,70))}</td><td>${esc(i.un)}</td><td class="n">${num(i.qtd)}</td><td class="n">${num(i.total)}</td><td>${i.adm?'<span class="pill al">AL</span>':''}</td></tr>`).join('')}</tbody></table>`;
  $('impOk').disabled=!IMP.length};
 $('impF').onsubmit=e=>{e.preventDefault();if(!IMP.length)return;const t=agora();let n=0,a=0;
@@ -2052,6 +2058,56 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-eqa]');if(
  const x=e.target.closest('[data-eqx]');if(x){const o=DADOS.obras.find(q=>q.id===OBRA);if(!o||!gestor())return;if(!x.dataset.armado){x.dataset.armado='1';x.textContent='retirar?';return}
   o[x.dataset.eqx]=(o[x.dataset.eqx]||[]).filter(v=>v!==x.dataset.eqe);o.alterado=agora();Store.touch();renderEquipe(o);eqMsg(x.dataset.eqe+' retirado da equipe desta obra (o acesso à base continua; para tirar, use Configurações › Acessos).')}});
 document.addEventListener('keydown',e=>{const i=e.target.closest&&e.target.closest('[data-eqn]');if(i&&e.key==='Enter'){e.preventDefault();const b=document.querySelector(`[data-eqa="${i.dataset.eqn}"]`);if(b)b.click()}});
+/* ===== Importar orçamento de PDF (planilha sintética com texto, ex.: SERINFRA/OrçaFascio) — 05/12 =====
+   Lê as posições do texto com pdf.js: acha o cabeçalho (Item … Descrição … Und · Quant. · Valor Unit com BDI · Subtotal com BDI),
+   separa as colunas pelas posições do cabeçalho e junta as descrições que quebram em várias linhas (acima e abaixo do item). */
+async function lePdfOrcamento(pdf){
+ const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
+ const linhas=[];let totalPdf=null,col=null;
+ for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),tc=await pg.getTextContent();
+  const it=tc.items.filter(i=>String(i.str).trim()).map(i=>({s:String(i.str).replace(/\s+/g,' ').trim(),x:i.transform[4],y:i.transform[5],w:i.width}));
+  // agrupa em linhas pela altura (y)
+  it.sort((a,b)=>b.y-a.y||a.x-b.x);const L=[];it.forEach(i=>{const l=L.find(l=>Math.abs(l.y-i.y)<2.2);if(l)l.it.push(i);else L.push({y:i.y,it:[i]})});
+  L.forEach(l=>{l.it.sort((a,b)=>a.x-b.x);l.tx=l.it.map(i=>i.s).join(' ')});
+  // cabeçalho desta página
+  const H=L.find(l=>{const t=nrm(l.tx);return/\bitem\b/.test(t)&&/descri/.test(t)&&/quant/.test(t)});
+  if(H){const pos=k=>{const i=H.it.find(i=>k.test(nrm(i.s)));return i?{x0:i.x,x1:i.x+i.w}:null};
+   const und=pos(/^(und|unid|un\.?)$/),qt=pos(/^quant/),de=pos(/descri/),cod=pos(/^codigo/),ban=pos(/^banco/);
+   const comBdi=H.it.filter(i=>/bdi/.test(nrm(i.s)));let pu=null,tot=null;
+   comBdi.forEach(i=>{const t=nrm(i.s);if(/unit/.test(t))pu={x0:i.x,x1:i.x+i.w};else if(/total|subtotal/.test(t))tot={x0:i.x,x1:i.x+i.w}});
+   const peso=pos(/^peso/);
+   if(und&&qt&&tot)col={und,qt,de,cod,ban,pu,tot,peso,item:pos(/^item$/)}}
+  if(!col)continue;
+  const yH=H?H.y:Infinity;
+  L.forEach(l=>{if(l.y>=yH-0.5)return;const t=nrm(l.tx);
+   const m=t.match(/total geral[^0-9]*([\d.]+,\d{2})/);if(m)totalPdf=+m[1].replace(/\./g,'').replace(',','.');
+   if(/^pag\.|serinfra-br$|^o bdi diferenciado|^itens com bdi|^total |avaliar cada caso/.test(t))return;
+   linhas.push({p,y:l.y,it:l.it})})}
+ if(!col)return{erro:'Não achei o cabeçalho da planilha (Item · Descrição · Und · Quant. · … com BDI).'};
+ // classifica cada pedaço de texto em coluna pelas posições do cabeçalho
+ const C=col,_xs=[['item',C.item?C.item.x0:0],['cod',C.cod?C.cod.x0:null],['ban',C.ban?C.ban.x0:null],['desc',C.de?Math.min(C.de.x0,(C.ban||C.cod||{x1:C.de.x0}).x1+4):null],['und',C.und.x0-6],['qt',C.qt.x0-14],['vu',C.pu?(C.qt.x1+6):null],['pu',C.pu?C.pu.x0-6:null],['tot',C.tot.x0-6],['peso',C.peso?C.peso.x0-6:null]].filter(c=>c[1]!=null);
+ const reCod=/^\d{1,3}(\.[0-9a-z]{1,4})*$/i;
+ const lim=[['qt',C.qt.x0-14],['vu',C.qt.x1+6],['pu',C.pu?C.pu.x0-4:Infinity],['tot',C.tot.x0-6],['peso',C.peso?C.peso.x0-6:Infinity]];
+ const reBanco=/^(proprio|sinapi|sicro\d?|orse|seinfra|sbc|siurb|emop|setop|sudecap|cpos|fde|agetop|iopes|composic|cotac|mercado)/;
+ const noBanco=i=>reBanco.test(nrm(i.s))||(C.ban&&Math.abs((i.x+i.w/2)-(C.ban.x0+C.ban.x1)/2)<22);
+ const rows=linhas.map(l=>{const r={p:l.p,y:l.y,c:{}};const esq=[],dirt=[];l.it.forEach(i=>(i.x<C.und.x0-6?esq:dirt).push(i));
+   const put=(k,t)=>{if(t)r.c[k]=(r.c[k]?r.c[k]+' ':'')+t};
+   let e=esq.slice();if(e.length&&reCod.test(e[0].s)&&e[0].x<(C.de?C.de.x0:200)){put('item',e[0].s);e=e.slice(1)}
+   if(r.c.item){const b=e.findIndex(noBanco);if(b>=0){put('cod',e.slice(0,b).map(i=>i.s).join(' '));put('ban',e[b].s);e=e.slice(b+1)}}
+   put('desc',e.map(i=>i.s).join(' '));
+   dirt.forEach(i=>{const dir=i.x+i.w;let k;if(i.x<C.qt.x0-14&&!/^\d/.test(i.s))k='und';else{k='qt';for(const [n,x] of lim)if(dir>x+(n==='qt'?0:10))k=n;if(/%$/.test(i.s))k='peso'}put(k,i.s)});
+   return r});
+ // âncoras: linhas com item; linhas sem item e só com descrição são continuação de descrição
+ const num=s=>{s=String(s||'').trim();if(!s)return NaN;return+s.replace(/\./g,'').replace(',','.')};
+ const anc=rows.filter(r=>r.c.item);const orf=rows.filter(r=>!r.c.item&&r.c.desc&&!r.c.tot&&!r.c.qt);
+ orf.forEach(o=>{let best=null,bd=Infinity;anc.forEach(a=>{if(a.p!==o.p)return;const d=Math.abs(a.y-o.y);if(d<bd){bd=d;best=a}});if(best&&bd<16){(best.x=best.x||[]).push(o)}});
+ const out=[],grupos=[];let soma=0;
+ anc.forEach(a=>{const ex=(a.x||[]).sort((u,v)=>v.y-u.y);const acima=ex.filter(o=>o.y>a.y).map(o=>o.c.desc),abaixo=ex.filter(o=>o.y<a.y).map(o=>o.c.desc);
+  const desc=[...acima,a.c.desc||'',...abaixo].join(' ').replace(/\s+/g,' ').replace(/\s+,/g,',').trim();
+  const q=num(a.c.qt),pu=num(a.c.pu),to=num(a.c.tot);
+  if(Number.isFinite(q)&&Number.isFinite(to)&&a.c.und){out.push({cod:a.c.item,desc,un:a.c.und,qtd:q,pu:Number.isFinite(pu)?pu:to/(q||1),total:to,codRef:[a.c.cod,a.c.ban].filter(Boolean).join(' · ')});soma+=to}
+  else grupos.push(a.c.item)});
+ return{L:out,grupos:grupos.length,soma:Math.round(soma*100)/100,totalPdf}}
 
 /* ===== Implantação de obra já em execução (04/12): retrato na última medição feita fora da página ===== */
 let IMPL_ED=false,IMPL_SV=null;
@@ -2151,6 +2207,50 @@ $('bxGo').onclick=async()=>{$('bxGo').disabled=true;$('bxMsg').textContent='Excl
 function primeiroSemDiario(oid,cc){const o=DADOS.obras.find(x=>x.id===oid),hj=hojeISO();if(!o||!o.inicio||hj<o.inicio)return hj;const I=implDe(o);
  const ini=I?addDias(I.data,1):o.inicio,fim=hj,tem=new Set(cc?(DADOS.comunic||[]).filter(r=>r.obra===oid).map(r=>r.data):diariosDa(oid).map(d=>d.data));
  for(let d=ini;d<=fim;d=addDias(d,1))if(!tem.has(d))return d;return hj}
+
+/* importar orçamento de planilha (.xlsx/.xls/.csv) — SheetJS carregado sob demanda; gera as linhas no formato da colagem */
+let IMPWB=null,IMPSH=null,IMP_CONF='';
+function carregaX(src,t){return new Promise((ok,no)=>{if(t())return ok();const s=document.createElement('script');s.src=src;s.onload=()=>t()?ok():no(new Error('falhou'));s.onerror=()=>no(new Error('Não consegui carregar o leitor de planilhas (sem internet?).'));document.head.appendChild(s)})}
+const semAc=s=>String(s==null?'':s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();
+const colL=i=>{let s='';i++;while(i>0){const r=(i-1)%26;s=String.fromCharCode(65+r)+s;i=Math.floor((i-1)/26)}return s};
+const CAMPOS=[['item','Item'],['desc','Descrição'],['un','Unidade'],['qtd','Quantidade'],['pu','Preço unitário (com BDI)'],['tot','Total']];
+function detecta(T){let best=null;for(let r=0;r<Math.min(60,T.length);r++){const row=T[r].map(semAc),M={};
+  row.forEach((v,c)=>{if(!v)return;
+   if(M.item==null&&(/^item\b|^it\.?$|^cod/.test(v)))M.item=c;
+   else if(M.desc==null&&/descri|discrimina|especifica/.test(v))M.desc=c;
+   else if(M.un==null&&/^(unid|und|un\.?$|unidade)/.test(v))M.un=c;
+   else if(M.qtd==null&&/quant|^qtd|^qtde/.test(v))M.qtd=c;
+   if(/unit/.test(v)&&(M.pu==null||/bdi|c\/|com/.test(v)))M.pu=c;
+   if(/total/.test(v)&&!/unit/.test(v)&&(M.tot==null||/bdi|c\/|com|geral/.test(v)))M.tot=c});
+  const n=Object.keys(M).length;if(n>=4&&(!best||n>best.n))best={r,M,n}}
+ return best||{r:-1,M:{item:0,desc:1,un:2,qtd:3,pu:4,tot:5},n:0}}
+function numTx(v){if(typeof v==='number')return String(v).replace('.',',');return String(v==null?'':v).trim()}
+function montaImp(){const S=IMPSH;if(!S)return;const M={};CAMPOS.forEach(([k])=>{const v=$('impM_'+k).value;M[k]=v===''?null:+v});const h=+$('impM_h').value;
+ const L=[];for(let r=h+1;r<S.raw.length;r++){const R=S.raw[r],X=S.txt[r];const g=(k,raw)=>M[k]==null?'':(raw?R[M[k]]:X[M[k]]);
+  const it=String(g('item')).trim(),de=String(g('desc')).replace(/\s+/g,' ').trim(),un=String(g('un')).trim();let q=g('qtd',1),pu=g('pu',1),to=g('tot',1);
+  if(!it&&!de)continue;if((to===''||to==null)&&typeof q==='number'&&typeof pu==='number')to=Math.round(q*pu*100)/100;
+  L.push([it,de,un,numTx(q),numTx(pu),numTx(to)].join('\t'))}
+ $('impTx').value=L.join('\n');$('impTx').dispatchEvent(new Event('input'))}
+function pintaMapa(nome){const S=IMPSH,D=detecta(S.txt),cab=D.r>=0?S.txt[D.r]:[];const nc=Math.max(...S.txt.slice(0,80).map(r=>r.length),6);
+ const ops=sel=>'<option value="">—</option>'+Array.from({length:nc},(_,c)=>`<option value="${c}"${sel===c?' selected':''}>${colL(c)}${cab[c]?' – '+esc(String(cab[c]).slice(0,28)):''}</option>`).join('');
+ $('impMap').innerHTML=(IMPWB.SheetNames.length>1?`<label>Aba da planilha<select class="in" id="impM_s">${IMPWB.SheetNames.map(n=>`<option${n===nome?' selected':''}>${esc(n)}</option>`).join('')}</select></label>`:'')
+  +`<label>Linha do cabeçalho<select class="in" id="impM_h">${Array.from({length:Math.min(60,S.txt.length)},(_,r)=>`<option value="${r}"${r===Math.max(D.r,0)?' selected':''}>${r+1}${S.txt[r].filter(Boolean).length?' – '+esc(S.txt[r].filter(Boolean).slice(0,3).join(' | ').slice(0,40)):''}</option>`).join('')}</select></label>`
+  +CAMPOS.map(([k,t])=>`<label>${t}<select class="in" id="impM_${k}">${ops(D.M[k]??null)}</select></label>`).join('');
+ $('impMap').hidden=false;
+ if(D.r<0)$('impInfo').textContent='Não achei o cabeçalho sozinho: indique a linha do cabeçalho e as colunas.';montaImp()}
+function abreAba(nome){const ws=IMPWB.Sheets[nome];IMPSH={raw:XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:''}),txt:XLSX.utils.sheet_to_json(ws,{header:1,raw:false,defval:''})};pintaMapa(nome)}
+$('impArqB').onclick=()=>$('impArq').click();
+$('impArq').onchange=async()=>{const f=$('impArq').files[0];$('impArq').value='';if(!f)return;$('impErr').textContent='';$('impArqN').textContent='Lendo '+f.name+'…';IMP_CONF='';
+ if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){$('impMap').hidden=true;try{await carregaPdfJs();const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;const R=await lePdfOrcamento(pdf);
+   if(R.erro||!R.L.length){$('impArqN').textContent='';$('impErr').textContent=(R.erro||'Não encontrei linhas de serviço no PDF.')+' Se o PDF for digitalizado (imagem), use a planilha em Excel.';return}
+   const t=v=>String(v).replace('.',',');IMP_CONF=R.totalPdf?(Math.abs(R.soma-R.totalPdf)<0.05?`<span class="ok">Conferência: a soma dos serviços (${brl(R.soma)}) bate com o total geral do PDF.</span>`:`<span class="late">Atenção: a soma dos serviços (${brl(R.soma)}) difere do total geral do PDF (${brl(R.totalPdf)}). Confira antes de importar.</span>`):'';
+   $('impTx').value=R.L.map(x=>[x.cod,x.desc,x.un,t(x.qtd),t(x.pu),t(x.total)].join('\t')).join('\n');$('impArqN').textContent=f.name+' · '+pdf.numPages+' página(s)';$('impTx').dispatchEvent(new Event('input'))}
+  catch(e){$('impArqN').textContent='';$('impErr').textContent='Não consegui ler o PDF: '+(e.message||e)}return}
+ try{await carregaX('https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js',()=>window.XLSX);IMPWB=XLSX.read(await f.arrayBuffer(),{type:'array'});
+  const nome=IMPWB.SheetNames.find(n=>/sint|orc|planilha/i.test(semAc(n)))||IMPWB.SheetNames[0];$('impArqN').textContent=f.name;abreAba(nome)}
+ catch(e){$('impArqN').textContent='';$('impErr').textContent='Não consegui ler a planilha: '+(e.message||e)}};
+$('impMap').addEventListener('change',e=>{if(e.target.id==='impM_s')abreAba(e.target.value);else montaImp()});
+$('orImp').addEventListener('click',()=>{$('impMap').hidden=true;$('impMap').innerHTML='';$('impArqN').textContent='';IMPSH=null});
 
 /* ===== Armazenamento: única porta para carregar e salvar =====
    Adaptador = { name, load(), save(dados) }. Sem login: este navegador (localStorage).
