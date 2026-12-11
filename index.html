@@ -513,6 +513,87 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 #obVoltaImpl[hidden]{display:none}
 .impl-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}.impl-bar .sp{flex:1}
 @media (max-width:900px){.impl-f .g3{grid-template-columns:1fr 1fr}}
+.ob-st.par{background:rgba(196,138,22,.16);color:#8a5a00}:root[data-theme="dark"] .ob-st.par{color:#e3b255}.sd .dt.par{background:#c48a16}.hb.par{box-shadow:0 0 0 2px #c48a16}.gt td.c .pz{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,rgba(196,138,22,.32) 0 4px,transparent 4px 8px);pointer-events:none}.gt td.c .pz.pc{background:repeating-linear-gradient(135deg,rgba(196,138,22,.2) 0 3px,transparent 3px 9px)}.pz-lg{display:inline-block;width:22px;height:11px;vertical-align:-1px;background:repeating-linear-gradient(135deg,rgba(196,138,22,.45) 0 4px,transparent 4px 8px);border-radius:2px}.pa-tp{border:0;padding:0;margin:12px 0 0;display:flex;gap:18px;flex-wrap:wrap}.pa-tp legend{font-weight:700;font-size:13px;margin-bottom:4px}.pa-tar{max-height:200px;overflow:auto;border:1px solid var(--ln);border-radius:8px;padding:6px 10px;display:grid;gap:4px}.pa-tar label{font-size:13.5px}.pa-ds{display:block;margin-top:8px;font-size:13.5px}.seg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;background:var(--sf)}.seg button{border:0;background:transparent;padding:9px 16px;font:inherit;font-weight:700;font-size:14px;color:var(--mu);cursor:pointer}.seg button[aria-pressed="true"]{background:var(--g);color:var(--gt)}.seg button+button{border-left:1px solid var(--ln)}.crv-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}.crv-k .kv.late{color:var(--r)}.crv-k .kv.ok{color:var(--pos)}.crv-w{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:10px}.crv-svg{width:100%;height:auto;display:block}.crv-lg{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mu);margin:8px 0}.crv-lg i{display:inline-block;width:22px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}.crv-lg i.tr{height:0;border-top:3px dashed;background:none}.crv-lg i.pz-lg{height:11px}@media(max-width:900px){.crv-k{grid-template-columns:repeat(2,minmax(0,1fr))}}.crv-w{overflow-x:auto}.crv-svg{min-width:680px}.lg-guia{text-align:left;background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:12px 14px 4px;margin:-8px 0 18px}.lg-guia .lg-gt{margin:0 0 6px!important;font-weight:800;color:var(--tx)!important;font-size:14px}.lg-guia ol{margin:0;padding-left:20px;font-size:13px;color:var(--mu);line-height:1.45}.lg-guia li{margin:0 0 8px}.lg-guia b{color:var(--tx)}.lg-pd{margin:16px 0 0;padding-top:14px;border-top:1px solid var(--ln)}.lg-pd2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}#lgPede{text-align:left}#lgPede>p:first-child{text-align:center}#lgPede .lg-op{display:flex;flex-direction:column;gap:6px;margin:0 0 12px;font-size:14px}#lgPede textarea.in{resize:vertical}.lg-btn.lg-off{opacity:.55}#login .lg-card{max-height:none}
+#lgPede textarea.in{font:inherit}
+.btn.dng{color:var(--r);border-color:color-mix(in srgb,var(--r) 45%,var(--ln))}.btn.dng-f{background:var(--r);border-color:var(--r);color:#fff}.btn.dng-f:disabled{opacity:.5}.apg-lb{display:block;margin-top:10px;font-size:14px}
+#stMais,#diExpTg,.ob-pdn{display:none}
+.pd-go{all:unset;cursor:pointer;display:flex;gap:8px;align-items:flex-start;width:100%}
+.pd-go span{margin-left:auto;color:var(--mu);font-weight:800;padding-left:8px}
+.pd-go:hover{color:var(--g)}
+.pd-go:focus-visible{outline:2px solid var(--g);outline-offset:2px;border-radius:4px}
+.di-mais{display:block;width:100%;margin:6px 0 0}
+.pd-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--ln);background:var(--bg);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.pd-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:#c48a16}
+.pd-chip.ok{cursor:default;color:var(--pos)}.pd-chip.ok::before{background:var(--pos)}
+@media (max-width:700px){
+ :root{--mbar:0px}
+ body{padding-bottom:calc(46px + env(safe-area-inset-bottom,0px))}
+ /* rodapé em uma linha */
+ #stBar{flex-wrap:nowrap;justify-content:flex-start;gap:8px;padding:6px 12px calc(6px + env(safe-area-inset-bottom,0px))}
+ #stBar>*:not(#stMsg):not(#stMais):not(#stFile){display:none}
+ #stMsg{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ #stMais{display:inline-block;flex:none}
+ #stBar.aberto{flex-wrap:wrap;justify-content:center}
+ #stBar.aberto>*:not(#stMsg):not(#stMais):not(#stFile):not([hidden]){display:inline-block}
+ #stBar.aberto #stMsg{flex-basis:100%;white-space:normal;text-align:center}
+ /* tela inicial: cartões compactos, pendências num atalho */
+ #pgObras .tb .lead{display:none}
+ .ob-c{padding:14px 16px}
+ .ob-c .ob-pd{display:none}
+ .ob-c .ob-pdn{display:block;margin:10px 0 0}
+ .ob-c dl{gap:8px 12px;margin:10px 0 0}
+ .ob-c .ob-dv{margin-top:8px}
+ .pd-ob{padding:14px 16px}
+ .pd-ob h3{flex-wrap:wrap;gap:6px}
+ .pd-ob .ob-pd{font-size:14px;gap:0}
+ .pd-ob .ob-pd li{padding:10px 0 10px 16px;border-bottom:1px solid var(--n)}
+ .pd-ob .ob-pd li::before{top:17px}
+ .pd-ob .ob-pd li:last-child{border-bottom:0}
+ /* cronograma geral: nome em cima, barra embaixo, na largura toda */
+ .hg-w{overflow:visible}
+ .hg{min-width:0!important}
+ .hg-r{grid-template-columns:1fr!important;display:grid}
+ .hg-l{position:static;padding:8px 0 2px 0!important}
+ .hg-hd .hg-l{display:none}
+ .hg-hd .hg-t{min-height:24px}
+ .hg-o .hg-t{min-height:24px;margin-bottom:8px}
+ .hg-k .hg-t{min-height:20px;margin-bottom:6px}
+ .hg-k .hg-l{padding-left:18px!important;font-size:13px}
+ .hg-ab{display:inline-flex!important;margin-left:auto}
+ .hg-n small{display:block}
+ /* diário: lista */
+ #diExpTg{display:inline-flex}
+ .di-sel{display:none!important}
+ .di-sel.aberto{display:flex!important;flex-wrap:wrap}
+ /* diário: formulário em tela cheia */
+ #dDia{width:100%;max-width:100%;height:100dvh;max-height:100dvh;margin:0;border-radius:0}
+ #dDia form{max-height:100dvh;height:100%}
+ #dDia .dh{padding:12px 14px}
+ #dDia .dh h2{font-size:18px}
+ #dDia .dc{padding:10px 12px}
+ #dDia fieldset{padding:10px 12px;margin:0 0 10px}
+ #dDia .dica-l,#dDia .dica-d{display:none}
+ #dDia [hidden]{display:none!important}
+ #dDia .fin-b{padding:8px 14px}
+ #dDia .fin-st{margin:0 0 4px;font-size:12.5px}
+ #dDia .df{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));gap:8px}
+ #dDia .df .btn,#dDia .df .del{padding:10px 14px}
+ #dDia .df [data-fecha]{display:none}
+ /* serviços do dia como cartões */
+ #dDia table.vt:has(#dsB) thead{display:none}
+ #dDia table.vt:has(#dsB),#dDia #dsB{display:block}
+ #dsB>tr:not(.med-r){display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;padding:10px 0;border-bottom:1px solid var(--ln)}
+ #dsB>tr:not(.med-r)>td{display:block;padding:0;border:0;text-align:left}
+ #dsB>tr:not(.med-r)>td:nth-child(1){grid-column:1/3;font-weight:700}
+ #dsB>tr:not(.med-r)>td:nth-child(2)::before{content:"Último apurado";display:block;font-size:11.5px;color:var(--mu);font-weight:600}
+ #dsB>tr:not(.med-r)>td:nth-child(3)::before{content:"% executado";display:block;font-size:11.5px;color:var(--mu);font-weight:600}
+ #dsB>tr:not(.med-r)>td:nth-child(3) .in.pc{width:100%;font-size:17px;padding:10px}
+ #dsB>tr:not(.med-r)>td:nth-child(4){grid-column:1/2;align-self:center}
+ #dsB>tr:not(.med-r)>td:nth-child(6){grid-column:2/3;text-align:right;align-self:center}
+ #dsB>tr:not(.med-r)>td:nth-child(5){grid-column:1/3;grid-row:4}
+ #dsB>tr.med-r{display:block}#dsB>tr.med-r>td{display:block;overflow-x:auto;padding:0}
+ #dsB>tr>td[colspan]{display:block}
+}
 
 </style>
 </head>
@@ -552,20 +633,25 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
   <h6>Geral</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="dados" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM8 9h8M8 13h8M8 17h5"/></svg><span>Dados da obra</span></button></div>
   <h6>Execução</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="diario" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h10l3 3v15H6zM9 9h7M9 13h7M9 17h4"/></svg><span>Diário de obra</span></button><button type="button" role="tab" data-sb="crono" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h7M8 11h9M6 16h12M4 3v18"/></svg><span>Cronograma executivo</span></button><button type="button" role="tab" data-sb="pran" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><span>Pranchas</span></button></div>
   <h6>Medição</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="orc" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18H5zM8 7h8M8 11h3M13 11h3M8 15h3M13 15h3"/></svg><span>Orçamento</span></button><button type="button" role="tab" data-sb="bol" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4zM4 9h16M9 9v11M14 9v11"/></svg><span>Boletim de medição</span></button><button type="button" role="tab" data-sb="rel" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h11l3 3v15H5zM8 12l2 2 4-4M8 17h8"/></svg><span>Relatório mensal</span></button></div>
-  <h6>Alterações</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="adit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Aditivos</span></button><button type="button" role="tab" data-sb="reaj" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg><span>Reajustes</span></button></div>
+  <h6>Alterações</h6><div class="sb-tabs" role="tablist"><button type="button" role="tab" data-sb="adit" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg><span>Aditivos</span></button><button type="button" role="tab" data-sb="reaj" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17l5-5 4 4 7-8M15 8h5v5"/></svg><span>Reajustes</span></button><button type="button" role="tab" data-sb="par" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg><span>Paralisações</span></button></div>
   </div>
  </nav>
  <div class="ob-top"><div><h1 id="obNome"></h1><p class="lead" id="obLocal" style="margin:6px 0 0"></p></div><button type="button" class="btn sm" id="obVoltaImpl" data-impl="volta" title="Voltar ao quadro de implantação, em Dados da obra" hidden>← Voltar</button></div>
  <div class="kp4" id="obKpi"></div>
  <section data-sbp="crono" hidden>
-  <div class="tb"><input class="in" id="crBusca" placeholder="Buscar serviço do orçamento (código ou descrição) — destaca as tarefas que o contêm"><span class="sub" id="crBi">Clique numa tarefa para ver os serviços e quantitativos.</span><span class="sp"></span><span class="lg-lb"><i></i> Linha de base</span><button type="button" class="btn" id="crLb">Linha de base…</button><button type="button" class="btn" id="crGer" data-ed title="Monta as tarefas a partir dos grupos do orçamento e, se houver, do cronograma físico-financeiro">Gerar cronograma básico…</button><button type="button" class="btn pri" id="crNova" data-ed>+ Nova tarefa</button></div>
-  <div class="gt-w"><table class="gt" id="gt"></table></div>
-  <p class="sub" style="margin-top:10px">Valores com administração local diluída nas tarefas a partir da mobilização; tarefas da pré-obra não recebem administração local. Cada tarefa é distribuída por igual entre o mês de início e o de fim. A linha fina acima de cada barra é a linha de base (planejado inicialmente).</p>
+  <div class="tb"><input class="in" id="crBusca" placeholder="Buscar serviço do orçamento (código ou descrição) — destaca as tarefas que o contêm"><span class="sub" id="crBi">Clique numa tarefa para ver os serviços e quantitativos.</span><span class="sp"></span><span class="lg-lb"><i></i> Linha de base</span><button type="button" class="btn" id="crLb">Linha de base…</button><div class="seg" id="crVista" role="group" aria-label="Vista do cronograma"><button type="button" data-crv="gantt" aria-pressed="true">Gantt</button><button type="button" data-crv="curva" aria-pressed="false">Curva S</button></div><button type="button" class="btn dng" id="crApg" data-ed>Apagar cronograma…</button><button type="button" class="btn" id="crGer" data-ed title="Monta as tarefas a partir dos grupos do orçamento e, se houver, do cronograma físico-financeiro">Gerar cronograma básico…</button><button type="button" class="btn pri" id="crNova" data-ed>+ Nova tarefa</button></div>
+  <div class="gt-w"><table class="gt" id="gt"></table></div><div id="crCurva" hidden></div>
+  <p class="sub" id="crNotaG" style="margin-top:10px">Valores com administração local diluída nas tarefas a partir da mobilização; tarefas da pré-obra não recebem administração local. Cada tarefa é distribuída por igual entre o mês de início e o de fim. A linha fina acima de cada barra é a linha de base (planejado inicialmente).</p>
  </section>
  <section data-sbp="adit" hidden>
   <div id="adAlerta"></div>
   <div class="tb"><p class="sub" style="margin:0">Cole a nova planilha orçamentária: a página aponta quantitativos alterados, serviços incluídos e suprimidos, e você corrige pontualmente.</p><span class="sp"></span><button type="button" class="btn" id="adAnt" data-ed hidden>+ Aditivo anterior (resumo)</button><button type="button" class="btn pri" id="adNovo" data-ed>+ Novo aditivo</button></div>
   <div id="adResumo"></div><div id="adLista"></div>
+ </section>
+ <section data-sbp="par" hidden>
+  <div class="tb"><p class="sub" style="margin:0" id="parRes"></p><span class="sp"></span><button type="button" class="btn pri" id="parNovo" data-ed>+ Nova paralisação</button></div>
+  <p class="dica">Registre a ordem de paralisação e, depois, a de reinício. A <b>paralisação total</b> suspende o prazo de execução: o término é prorrogado pelos dias parados (art. 115, §5º, da Lei 14.133/2021), o previsto da linha de base para e o diário não cobra esses dias. A <b>vigência</b> não muda sozinha. A <b>parcial</b> marca as tarefas afetadas e pode deslocar só o previsto delas, sem mudar o prazo da obra.</p>
+  <div id="parLista"></div>
  </section>
  <section data-sbp="reaj" hidden>
   <div class="tb"><p class="sub" style="margin:0" id="rjFat"></p><span class="sp"></span><button type="button" class="btn pri" id="rjNovo" data-ed>+ Novo reajuste</button></div>
@@ -580,7 +666,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
   <div id="rlCorpo"></div>
  </section>
  <section data-sbp="diario" hidden>
-  <div class="tb"><div><p class="sub" id="diResumo" style="margin:0"></p></div><span class="sp"></span><button type="button" class="btn pri" id="diNovo" data-ed>+ Novo registro</button></div>
+  <div class="tb"><div><p class="sub" id="diResumo" style="margin:0"></p></div><span class="sp"></span><button type="button" class="btn" id="diExpTg" aria-expanded="false">Exportar PDF…</button><button type="button" class="btn pri" id="diNovo" data-ed>+ Novo registro</button></div>
   <div class="tb di-sel"><label class="sub">De <input class="in" type="date" id="diDe"></label><label class="sub">até <input class="in" type="date" id="diAte"></label><button type="button" class="btn" id="diMarcaP">Marcar o período</button><button type="button" class="btn" id="diLimpa">Desmarcar</button><span class="sp"></span><span class="sub" id="diNsel"></span><button type="button" class="btn pri" id="diPdf" disabled>Exportar PDF</button></div>
   <div id="diLista"></div>
  </section>
@@ -591,7 +677,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
   <p class="sub" id="prDica" style="margin-top:8px"></p>
  </section>
  <section data-sbp="orc" hidden>
-  <div class="tb"><input class="in" id="orBusca" placeholder="Buscar no orçamento"><label class="sub" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="orPend"> Só itens com vínculo incompleto</label><span class="sp"></span><button type="button" class="btn" id="orImp" data-ed>Importar orçamento…</button></div>
+  <div class="tb"><input class="in" id="orBusca" placeholder="Buscar no orçamento"><label class="sub" style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="orPend"> Só itens com vínculo incompleto</label><span class="sp"></span><button type="button" class="btn dng" id="orApg" data-ed>Apagar orçamento…</button><button type="button" class="btn" id="orImp" data-ed>Importar orçamento…</button></div>
   <p class="sub" id="orResumo"></p>
   <div class="orc-w"><table class="orc" id="orTab"></table></div>
  </section>
@@ -658,7 +744,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
     <div class="cont"><span>Dias trabalhados</span><b id="dTrabN">—</b></div>
     <label>Tempo – manhã<select class="in" id="dCm"><option>Bom</option><option>Nublado</option><option>Chuva</option><option>Impraticável</option></select></label>
     <label>Tempo – tarde<select class="in" id="dCt"><option>Bom</option><option>Nublado</option><option>Chuva</option><option>Impraticável</option></select></label>
-   </div><p class="dica" style="margin:8px 0 0">Dias corridos: contados desde o início do contrato (data da ordem de serviço em Dados da obra). Dias trabalhados: soma dos registros marcados como dia trabalhado até esta data.</p></fieldset>
+   </div><p class="dica dica-d" style="margin:8px 0 0">Dias corridos: contados desde o início do contrato (data da ordem de serviço em Dados da obra). Dias trabalhados: soma dos registros marcados como dia trabalhado até esta data.</p></fieldset>
    <div class="g2">
     <fieldset><legend>Efetivo da contratada</legend><p class="sub" style="margin:0 0 6px">Preenchido pela contratada.</p>
      <table class="vt"><thead><tr><th>Função</th><th class="n">Qtd.</th><th></th></tr></thead><tbody id="efB"></tbody><tfoot><tr><td><b>Total</b></td><td class="n"><b id="efTot">0</b></td><td></td></tr></tfoot></table>
@@ -671,7 +757,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
    </div>
    <p class="dica" id="dCopia" hidden>Efetivo e equipamentos copiados do registro anterior; ajuste o que mudou.</p>
    <fieldset><legend>Serviços em execução</legend>
-    <p class="dica">O registro novo já vem com as tarefas previstas no cronograma para o dia e as que estão em andamento (as já finalizadas não aparecem). Inclua ou tire tarefas conforme o que foi trabalhado. O <b>% executado acumulado</b> (estimativa) é informado <b>uma vez por semana, no primeiro dia trabalhado</b>, e também no <b>primeiro dia trabalhado de cada mês do contrato</b> (fechamento do mês anterior); é ele que alimenta o cronograma, o relatório mensal e as pranchas.</p>
+    <p class="dica dica-l">O registro novo já vem com as tarefas previstas no cronograma para o dia e as que estão em andamento (as já finalizadas não aparecem). Inclua ou tire tarefas conforme o que foi trabalhado. O <b>% executado acumulado</b> (estimativa) é informado <b>uma vez por semana, no primeiro dia trabalhado</b>, e também no <b>primeiro dia trabalhado de cada mês do contrato</b> (fechamento do mês anterior); é ele que alimenta o cronograma, o relatório mensal e as pranchas.</p>
     <p id="dApur" class="dica"></p><table class="vt"><thead><tr><th>Tarefa</th><th class="n">Último apurado</th><th class="n">% executado</th><th>Situação no dia</th><th>Observação</th><th></th></tr></thead><tbody id="dsB"></tbody></table>
     <div class="vadd"><select class="in" id="dsAdd"></select><button type="button" class="btn" id="dsAddB">Incluir tarefa</button></div>
    </fieldset>
@@ -777,6 +863,39 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
   <div class="df"><button type="button" class="btn" data-fecha>Cancelar</button><button type="button" class="btn pri" id="gerOk">Gerar tarefas</button></div>
  </form>
 </dialog>
+<dialog id="dPar" aria-labelledby="dParT">
+ <form id="paF" method="dialog" autocomplete="off" novalidate>
+  <div class="dh"><h2 id="dParT">Nova paralisação</h2><button type="button" class="pn-x" data-fecha aria-label="Fechar">×</button></div>
+  <div class="dc">
+   <div id="paDados">
+    <div class="g2"><label>Data da paralisação<input class="in" type="date" id="paIni"></label><label>Ordem de paralisação (nº / documento)<input class="in" id="paDoc"></label>
+     <label class="s2">Motivo<select class="in" id="paMot"></select></label>
+     <label class="s2">Observações<input class="in" id="paObs" placeholder="Detalhe do motivo, frentes afetadas…"></label></div>
+    <fieldset class="pa-tp"><legend>Tipo</legend><label><input type="radio" name="paTipo" value="total" checked> Total (toda a obra)</label><label><input type="radio" name="paTipo" value="parcial"> Parcial (algumas tarefas)</label></fieldset>
+    <p class="dica" id="paDicaT">Suspende o prazo de execução até o reinício.</p>
+    <div id="paParc" hidden><p class="sub" style="margin:4px 0">Tarefas paralisadas:</p><div class="pa-tar" id="paTar"></div>
+     <label class="pa-ds"><input type="checkbox" id="paDesl" checked> Deslocar essas tarefas pelo período (o previsto delas para durante a paralisação; o prazo da obra não muda)</label></div>
+   </div>
+   <div id="paReiBox" hidden><div class="g2"><label>Data do reinício<input class="in" type="date" id="paFim"></label><label>Ordem de reinício (nº / documento)<input class="in" id="paDocR"></label></div>
+    <p class="sub" style="margin:4px 0 0">O último dia parado é a véspera do reinício.</p></div>
+   <p class="err" id="paErr"></p>
+  </div>
+  <div class="df"><button type="button" class="btn" data-fecha>Cancelar</button><button type="submit" class="btn pri">Salvar</button></div>
+ </form>
+</dialog>
+<dialog id="dApg" aria-labelledby="dApgT">
+ <form method="dialog" autocomplete="off" novalidate>
+  <div class="dh"><h2 id="dApgT">Apagar</h2><button type="button" class="pn-x" data-fecha aria-label="Fechar">×</button></div>
+  <div class="dc">
+   <div id="apgTx"></div>
+   <label class="apg-lb" id="apgLbL" hidden><input type="checkbox" id="apgLb" checked> Apagar também as <b id="apgLbN"></b> linha(s) de base (elas guardam as datas das tarefas apagadas)</label>
+   <label id="apgConfL" style="display:block;margin-top:12px">Para confirmar, digite <b>APAGAR</b><input class="in" id="apgConf" autocomplete="off"></label>
+   <p class="sub" style="margin:8px 0 0">Não dá para desfazer. Se quiser guardar uma cópia antes, use "Exportar backup" no rodapé.</p>
+   <p class="err" id="apgErr"></p>
+  </div>
+  <div class="df"><button type="button" class="btn" data-fecha>Cancelar</button><button type="button" class="btn dng-f" id="apgOk" disabled>Apagar</button></div>
+ </form>
+</dialog>
 <dialog id="dAdR" aria-labelledby="dAdRT">
  <form id="adRF" method="dialog" autocomplete="off" novalidate>
   <div class="dh"><h2 id="dAdRT">Aditivo anterior à implantação (resumo)</h2><button type="button" class="pn-x" data-fecha aria-label="Fechar">×</button></div>
@@ -851,6 +970,10 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
     <p class="sub" id="acMsg"></p>
    </div>
    </div>
+   <div id="rgBloco" hidden>
+    <h3 style="margin:22px 0 8px">Lista de bases do site</h3>
+    <p class="sub" id="rgTx" style="margin:0 0 8px"></p><button type="button" class="btn" id="rgGo">Incluir esta base na lista</button><p class="sub" id="rgMsg" style="margin:6px 0 0"></p>
+   </div>
    <div id="bxBloco" hidden>
     <h3 style="margin:22px 0 8px">Excluir esta base</h3>
     <p class="aviso">Só o dono da base vê esta opção. O arquivo da base <b id="bxNome"></b> vai para a lixeira do seu Google Drive, de onde pode ser recuperado por 30 dias; depois disso, some de vez. Quem tinha acesso deixa de vê-la. Antes, se quiser, use <b>Exportar backup</b> no rodapé.</p>
@@ -861,7 +984,8 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
     <h3 style="margin:22px 0 8px">Quem pode criar bases (administração do site)</h3>
     <div id="admSem"><p class="aviso">Ainda não há cadastro do site. Ao criá-lo, o site grava no seu Drive a lista de quem pode criar bases (uma cópia legível, só sua, e outra pública com os e-mails em resumo, sem mostrá-los). Depois é preciso pôr uma linha no config.js, uma única vez.</p><button type="button" class="btn" id="admCfg">Criar o cadastro do site</button></div>
     <div id="admCom" hidden><p class="sub" style="margin:0 0 8px">Só estes e-mails veem "Criar nova base" na entrada do site. Administradores também alteram esta lista.</p><div class="eq-l" id="admLs"></div>
-     <div class="vadd"><input class="in" id="admNovo" type="email" placeholder="fulano@gmail.com"><select class="in" id="admTipo" style="max-width:200px"><option value="criadores">Pode criar bases</option><option value="admins">Administrador do site</option></select><button type="button" class="btn" id="admAdd">Adicionar</button></div></div>
+     <div class="vadd"><input class="in" id="admNovo" type="email" placeholder="fulano@gmail.com"><select class="in" id="admTipo" style="max-width:200px"><option value="criadores">Pode criar bases</option><option value="admins">Administrador do site</option></select><button type="button" class="btn" id="admAdd">Adicionar</button></div>
+     <p class="sub" style="margin:14px 0 6px">Quem ainda não pode criar bases tem, na entrada do site, o botão <b>"Solicitar acesso"</b>, que monta um e-mail pedindo a autorização. Ele vai para:</p><div class="vadd"><input class="in" id="admCont" type="email" placeholder="e-mail"><button type="button" class="btn" id="admContS">Salvar</button></div><p class="sub" style="margin:4px 0 0">Esse e-mail fica visível para quem abrir o pedido. Em branco, vale o e-mail principal do config.js.</p></div>
     <p class="sub" id="admMsg"></p>
    </div>
   </div>
@@ -875,7 +999,7 @@ code.cfg-l{display:inline-block;margin-top:6px;padding:6px 10px;border-radius:8p
 
 <script>
 /* ===== Identidade do app ===== */
-const APP={id:'acomp-obras',nome:'Fiscalização de Obras Públicas',arquivo:'acompanhamento-obras.json',versao:'Versão 0.0.3 - 05/12/2026'};
+const APP={id:'acomp-obras',nome:'Fiscalização de Obras Públicas',arquivo:'acompanhamento-obras.json',versao:'Versão 0.0.4 - 11/12/2026'};
 document.getElementById('stVer').textContent=APP.versao;
 
 /* ===== Utilitários ===== */
@@ -983,25 +1107,26 @@ function fimMes(o,m){if(!o.inicio)return'';const d=new Date(o.inicio+'T12:00:00'
 /* prazos em dias corridos, contando o dia do início: término = início + dias − 1 */
 const addDias=(iso,n)=>{const d=new Date(iso+'T12:00:00');d.setDate(d.getDate()+n);const p=x=>String(x).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())};
 const difDias=(a,b)=>Math.round((new Date(b+'T12:00:00')-new Date(a+'T12:00:00'))/864e5);
-function fimExec(o){return!o.inicio?'':+o.prazoDias?addDias(o.inicio,+o.prazoDias-1):fimMes(o,Math.max(1,+o.prazoMeses||1))}
+function fimExec(o){const f=fimExec0(o),n=f?diasParTot(o):0;return n?addDias(f,n):f}
+function fimExec0(o){return!o.inicio?'':+o.prazoDias?addDias(o.inicio,+o.prazoDias-1):fimMes(o,Math.max(1,+o.prazoMeses||1))}
 function sincPrazo(o){if(o.inicio&&+o.prazoDias)o.prazoMeses=mesDe(o,fimExec(o));if(o.vigIni&&+o.vigDias)o.vigFim=addDias(o.vigIni,+o.vigDias-1)}
 function mesDe(o,data){if(!o.inicio||!data)return 0;for(let m=1;m<=600;m++)if(data<=fimMes(o,m))return m;return 600}
 /* previsto da tarefa numa data (0 a 1): linear do 1º dia do mês de início ao último dia do mês de fim */
 function iniMes(o,m){if(m<=1)return o.inicio;const d=new Date(fimMes(o,m-1)+'T12:00:00');d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())}
-function prevTar(o,t,data){if(!o.inicio||!data)return 0;const a=new Date(iniMes(o,+t.ini||1)+'T12:00:00'),b=new Date(fimMes(o,Math.max(+t.ini||1,+t.fim||1))+'T12:00:00'),x=new Date(data+'T12:00:00');
+function prevTar(o,t,data){if(!o.inicio||!data)return 0;const a=new Date(iniMes(o,+t.ini||1)+'T12:00:00'),b=new Date(fimMes(o,Math.max(+t.ini||1,+t.fim||1))+'T12:00:00'),x=new Date(efData(o,data,t.id)+'T12:00:00');
  return Math.min(1,Math.max(0,((x-a)/864e5+1)/((b-a)/864e5+1)))}
 /* histórico da tarefa no diário: data de início (1º % > 0) e de término (100%) */
 function histTar(oid,tid){let ini='',fim='';diariosDa(oid).slice().reverse().forEach(d=>(d.servicos||[]).forEach(s=>{if(s.tarefa!==tid||!temPct(s))return;if(!ini&&+s.pct>0)ini=d.data;if(!fim&&+s.pct>=100)fim=d.data}));return{ini,fim}}
 /* situação para o cronograma: desvio = executado − previsto (p.p.); atrasada/adiantada acima de 10 p.p. */
 /* atrasada/adiantada: comparada com a linha de base em vigor (a mais recente); tarefa que não estava na linha de base usa o cronograma atual */
-function tarBase(o,t){const lb=lbAtual(o),b=lb&&lb.tarefas&&lb.tarefas[t.id];return b?{ini:b.ini,fim:b.fim,lb:true}:{ini:t.ini,fim:t.fim,lb:false}}
+function tarBase(o,t){const lb=lbAtual(o),b=lb&&lb.tarefas&&lb.tarefas[t.id];return b?{id:t.id,ini:b.ini,fim:b.fim,lb:true}:{id:t.id,ini:t.ini,fim:t.fim,lb:false}}
 function situTar(o,t,ex){const tb=tarBase(o,t),pv=prevTar(o,tb,hojeISO())*100,dv=ex-pv;
  const st=ex>=100?'Finalizada':ex>0?'Em execução':'Não iniciada';
  return{st,pv,dv,cls:dv<-10?'atr':dv>10?'adi':'',ref:tb.lb?'linha de base':'cronograma atual'}}
 function execValor(c,ex){return c.T.reduce((s,t)=>s+c.valT(t)*((ex.get(t.id)||{}).pct||0)/100,0)}
 /* previsto até uma data: meses inteiros antes dela + fração de dias do mês corrente */
-function previstoAte(o,c,data){if(!o.inicio||!data)return 0;const m=mesDe(o,data);let v=0;
- c.T.forEach(t=>{const tb=tarBase(o,t),vt=c.valT(t),ini=+tb.ini||1,fim=Math.max(ini,+tb.fim||ini),pm=vt/(fim-ini+1);
+function previstoAte(o,c,data){if(!o.inicio||!data)return 0;let v=0;const D0=data;
+ c.T.forEach(t=>{const data=efData(o,D0,t.id),m=mesDe(o,data),tb=tarBase(o,t),vt=c.valT(t),ini=+tb.ini||1,fim=Math.max(ini,+tb.fim||ini),pm=vt/(fim-ini+1);
   for(let k=ini;k<=fim;k++){if(k<m)v+=pm;else if(k===m){const a=new Date((k>1?fimMes(o,k-1):o.inicio)+'T12:00:00'),b=new Date(fimMes(o,k)+'T12:00:00'),x=new Date(data+'T12:00:00');v+=pm*Math.min(1,Math.max(0,(x-a)/(b-a||1)))}}});
  return v}
 
@@ -1068,21 +1193,21 @@ function render(){pintaCtBtn();
 }
 /* pendências da obra (tela inicial) */
 function pendencias(o,c){const P=[],hj=hojeISO();if(o.andamento&&!implDe(o))return[['me','Implantação da obra em andamento não concluída']];if(!o.inicio||hj<=o.inicio)return P;const p2=n=>String(n).padStart(2,'0'),iso=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
- const mh=Math.min(mesesDa(o)+1,mesDe(o,hj));let pm=0;for(let m=implDe(o)?implDe(o).mes+1:1;m+1<mh;m++)if(!fechamentoMes(o,m))pm++;
+ const mh=Math.min(mesesDa(o)+1,mesDe(o,hj));let pm=0;for(let m=implDe(o)?implDe(o).mes+1:1;m+1<mh;m++)if(!fechamentoMes(o,m)&&!mesParado(o,m+1))pm++;
  if(pm)P.push(['me',`${pm} medição(ões) sem fechamento no diário`]);
  const D=new Set(diariosDa(o.id).map(d=>d.data)),fim=new Date(hj+'T12:00:00');fim.setDate(fim.getDate()-1);const lim=fimExec(o);let nd=0,n30=0;
- for(const d=new Date((implDe(o)?addDias(implDe(o).data,1):o.inicio)+'T12:00:00');d<=fim;d.setDate(d.getDate()+1)){const x=iso(d);if(x>lim)break;if(!D.has(x)){nd++;if((fim-d)/864e5<30)n30++}}
+ for(const d=new Date((implDe(o)?addDias(implDe(o).data,1):o.inicio)+'T12:00:00');d<=fim;d.setDate(d.getDate()+1)){const x=iso(d);if(x>lim)break;if(!D.has(x)&&!emPar(o,x)){nd++;if((fim-d)/864e5<30)n30++}}
  if(nd)P.push(['di',`${nd} dia(s) sem diário de obra${n30?` (${n30} nos últimos 30 dias)`:''}`]);
  {let nf=0,nc=0;diariosDa(o.id).forEach(d=>{if(d.data>=hj)return;if(!d.fin)nf++;const r=ccReg(o.id,d.data);if(!(r&&r.fin))nc++});if(nf||nc)P.push(['di',`Diário sem finalização: ${nf} dia(s) do fiscal · ${nc} da contratada`])}
  const rp=reajPend(o);if(rp)P.push(['rj',`${rp} reajuste(s) devido(s) sem estudo`]);
  const ra=reajustesDa(o.id).filter(r=>!r.apost).length;if(ra)P.push(['am',`${ra} reajuste(s) aguardando apostilamento (retroativo acumulando)`]);
  if(aditivosDa(o.id).some(a=>!a.resumo&&!revisaoAd(o,c,a).ok))P.push(['ad','Cronograma a revisar após aditivo']);
  {const ap=alertaPrazo(o,c);if(ap)P.push(['me',`Prazo de execução ${ap.dias>=0?'termina em '+ap.dias+' dia(s)':'vencido'} com atraso de ${num(ap.at,1)} p.p.: avaliar aditivo`])}
- return P}
-function stObra(o,ex,dv){const hj=hojeISO();return !o.inicio||hj<o.inicio?['','A iniciar']:ex>=99.95?['ok','Concluída']:dv<-10?['late','Atrasada']:dv>10?['adi','Adiantada']:['ok','No prazo']}
+ P.push(...pendPar(o));return P}
+function stObra(o,ex,dv){const hj=hojeISO();if(o.inicio&&hj>=o.inicio&&ex<99.95&&parAberta(o))return['par','Paralisada'];return !o.inicio||hj<o.inicio?['','A iniciar']:ex>=99.95?['ok','Concluída']:dv<-10?['late','Atrasada']:dv>10?['adi','Adiantada']:['ok','No prazo']}
 function situDe(o){const c=calc(o.id),tot=c.total||1,hj=hojeISO(),ex=execValor(c,execAte(o.id))/tot*100,pr=o.inicio?previstoAte(o,c,hj)/tot*100:0;return stObra(o,ex,ex-pr)}
 let HV='todas',HF='';try{HV=sessionStorage.getItem('app_hv')||'todas';HF=sessionStorage.getItem('app_hf')||''}catch(e){}
-const FSIT={dia:['Em dia',s=>s[1]==='No prazo'||s[1]==='Adiantada'],late:['Atrasadas',s=>s[1]==='Atrasada'],ini:['A iniciar',s=>s[1]==='A iniciar'],conc:['Concluídas',s=>s[1]==='Concluída']};
+const FSIT={dia:['Em dia',s=>s[1]==='No prazo'||s[1]==='Adiantada'],late:['Atrasadas',s=>s[1]==='Atrasada'],ini:['A iniciar',s=>s[1]==='A iniciar'],par:['Paralisadas',s=>s[1]==='Paralisada'],conc:['Concluídas',s=>s[1]==='Concluída']};
 const SDI={geral:'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',pend:'M12 3l9 16H3zM12 10v4M12 17h.01',gantt:'M4 6h7M8 11h9M6 16h12M4 3v18',fil:'M4 5h16l-6 8v6l-4-2v-4z'};
 const sdIc=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${SDI[k]}"/></svg>`;
 function renderSdHome(L,S,nP){const cnt=k=>L.filter(o=>FSIT[k][1](S[o.id])).length,cur=(v,f)=>HV===v&&HF===(f||'')?'true':'false';
@@ -1102,12 +1227,12 @@ function renderObras(){
  h1.textContent=HV==='pend'?'Pendências':HV==='gantt'?'Cronograma geral':HF?'Obras · '+FSIT[HF][0]:'Obras';
  ld.textContent=HV==='pend'?'Tudo o que está pendente nas obras, agrupado por obra.':HV==='gantt'?'Todas as obras no tempo. Clique numa obra para ver as tarefas.':'Contratos de obras acompanhados pela fiscalização.';
  $('obLista').hidden=HV!=='todas';$('obPend').hidden=HV!=='pend';
- if(HV==='pend'){const C=L0.filter(o=>PD[o.id].length);$('obPend').innerHTML=C.length?C.map(o=>`<div class="card pd-ob"><h3><button type="button" data-abre="${esc(o.id)}">${esc(o.nome)}</button><span class="ob-st ${S[o.id][0]}">${S[o.id][1]}</span></h3><ul class="ob-pd">${PD[o.id].map(p=>`<li class="${p[0]}">${p[1]}</li>`).join('')}</ul></div>`).join(''):'<div class="card vazio-g">Nenhuma pendência nas obras.</div>'}
+ if(HV==='pend'){const C=L0.filter(o=>PD[o.id].length);$('obPend').innerHTML=C.length?C.map(o=>`<div class="card pd-ob" data-pdo="${esc(o.id)}"><h3><button type="button" data-abre="${esc(o.id)}">${esc(o.nome)}</button><span class="ob-st ${S[o.id][0]}">${S[o.id][1]}</span></h3><ul class="ob-pd">${PD[o.id].map(p=>`<li class="${p[0]}"><button type="button" class="pd-go" data-pdgo="${esc(o.id)}§${abaPend(p[1])}">${p[1]}<span aria-hidden="true">›</span></button></li>`).join('')}</ul></div>`).join(''):'<div class="card vazio-g">Nenhuma pendência nas obras.</div>'}
  if(HV==='pend'){$('obGantt').hidden=true}else renderGanttObras(L.slice().sort((a,b)=>String(a.inicio||'9').localeCompare(String(b.inicio||'9'))));
  $('obLista').innerHTML=L.map(o=>{const c=calc(o.id),tot=c.total||1,hj=hojeISO(),ex=execValor(c,execAte(o.id))/tot*100,pr=o.inicio?previstoAte(o,c,hj)/tot*100:0,dv=ex-pr;
   const N=mesesDa(o),m=o.inicio?mesDe(o,hj):0,st=stObra(o,ex,dv);
   return`<div class="card ob-c" data-ob="${esc(o.id)}" tabindex="0" role="button"><div class="ob-h"><h3>${esc(o.nome)}</h3><span class="ob-st ${st[0]}">${st[1]}</span></div><p class="loc">${esc(o.local||'')}${o.contrato?' · Contrato '+esc(o.contrato):''}</p>
-  <dl><div><dt>Valor atual</dt><dd>${brl(valorAtual(o,c))}</dd></div><div><dt>Prazo</dt><dd>${m&&m<=N&&hj>=o.inicio?`mês ${m} de ${N}`:esc(o.prazoMeses||'—')+' meses'}</dd></div><div><dt>Executado</dt><dd>${num(ex,1)}%</dd></div><div><dt>Previsto (LB)</dt><dd>${num(pr,1)}%</dd></div></dl>
+  <dl><div><dt>Valor atual</dt><dd>${brl(valorAtual(o,c))}</dd></div><div><dt>Prazo</dt><dd>${m&&m<=N&&hj>=o.inicio?`mês ${m} de ${N}`:esc(o.prazoMeses||'—')+' meses'}</dd></div><div><dt>Executado</dt><dd>${num(ex,1)}%</dd></div><div><dt>Previsto (LB)</dt><dd>${num(pr,1)}%</dd></div></dl><p class="ob-pdn">${PD[o.id].length?`<button type="button" class="pd-chip" data-vpend="${esc(o.id)}">${PD[o.id].length} pendência(s) ›</button>`:'<span class="pd-chip ok">Sem pendências</span>'}</p>
   
   ${(()=>{const P=PD[o.id];return`<ul class="ob-pd">${P.length?P.map(p=>`<li class="${p[0]}">${p[1]}</li>`).join(''):'<li class="ok">Sem pendências</li>'}</ul>`})()}
   <p class="ob-dv">${!o.inicio||hj<o.inicio?'Início em '+(o.inicio?dtBR(o.inicio):'—'):(dv>=0?'+':'')+num(dv,1)+' p.p. em relação à linha de base'}</p></div>`}).join('')||(HF&&L0.length?`<div class="card vazio-g">Nenhuma obra nesta situação.</div>`:`<div class="card vazio-g">${perfil()==='contratada'?'Nenhuma obra liberada para o seu e-mail. Peça ao e-mail principal para cadastrar você na obra.':'Nenhuma obra cadastrada. Use <b>+ Nova obra</b>.'}</div>`);
@@ -1122,8 +1247,8 @@ function renderObra(){
  {const n=reajPend(o),b=document.querySelector('[data-sb="reaj"]');b.classList.toggle('pend',n>0);b.title=n?'Reajuste: estudo necessário':''}
  $('obNome').textContent=o.nome;$('sdObNome').textContent=o.nome;{const s=situDe(o);$('sdObSt').className='ob-st '+s[0];$('sdObSt').textContent=s[1]}$('obLocal').textContent=[o.local,o.contrato&&('Contrato '+o.contrato),o.contratada,o.regime].filter(Boolean).join(' · ');
  const pv=c.dir?c.vinculado/c.dir*100:0;
- const vAt=valorAtual(o,c);$('obKpi').innerHTML=`<div class="card"><p class="kl">Valor atual da obra</p><p class="kv">${brl(vAt)}</p>${Math.abs(vAt-(o.valorInicial||c.total))>0.005?`<p class="sub" style="margin:2px 0 0">inicial ${brl(o.valorInicial||c.total)} + aditivos + reajustes</p>`:''}</div><div class="card"><p class="kl">Prazo de execução</p><p class="kv">${+o.prazoDias?o.prazoDias+' dias':esc(o.prazoMeses||'—')+' meses'}</p>${o.inicio?`<p class="sub" style="margin:2px 0 0">${dtBR(o.inicio)} a ${dtBR(fimExec(o))}</p>`:''}</div><div class="card"><p class="kl">Executado (diário)</p><p class="kv">${num(c.total?execValor(c,execAte(o.id,hojeISO()))/c.total*100:0,1)}%</p>${o.inicio?`<p class="sub" style="margin:2px 0 0">Previsto até hoje (linha de base): ${num(c.total?previstoAte(o,c,hojeISO())/c.total*100:0,1)}%</p>`:''}</div><div class="card"><p class="kl">Orçamento vinculado às tarefas</p><p class="kv ${c.inc.length?'late':''}">${num(pv,1)}%</p><p class="sub" style="margin:2px 0 0">Fator de adm. local ${num(c.fat,4)}</p></div>`;
- if(SB==='crono')renderCrono(o,c);else if(SB==='orc')renderOrc(o,c);else if(SB==='diario')renderDiario(o,c);else if(SB==='pran')renderPran(o,c);else if(SB==='rel')renderRel(o,c);else if(SB==='bol')renderBM(o,c);else if(SB==='adit')renderAd(o,c);else if(SB==='reaj')renderRj(o,c);else renderDados(o);
+ const vAt=valorAtual(o,c);$('obKpi').innerHTML=`<div class="card"><p class="kl">Valor atual da obra</p><p class="kv">${brl(vAt)}</p>${Math.abs(vAt-(o.valorInicial||c.total))>0.005?`<p class="sub" style="margin:2px 0 0">inicial ${brl(o.valorInicial||c.total)} + aditivos + reajustes</p>`:''}</div><div class="card"><p class="kl">Prazo de execução</p><p class="kv">${+o.prazoDias?o.prazoDias+' dias':esc(o.prazoMeses||'—')+' meses'}${diasParTot(o)?` <span class="sub" style="font-size:13px">+ ${diasParTot(o)} dia(s) de paralisação</span>`:''}</p>${o.inicio?`<p class="sub" style="margin:2px 0 0">${dtBR(o.inicio)} a ${dtBR(fimExec(o))}</p>`:''}</div><div class="card"><p class="kl">Executado (diário)</p><p class="kv">${num(c.total?execValor(c,execAte(o.id,hojeISO()))/c.total*100:0,1)}%</p>${o.inicio?`<p class="sub" style="margin:2px 0 0">Previsto até hoje (linha de base): ${num(c.total?previstoAte(o,c,hojeISO())/c.total*100:0,1)}%</p>`:''}</div><div class="card"><p class="kl">Orçamento vinculado às tarefas</p><p class="kv ${c.inc.length?'late':''}">${num(pv,1)}%</p><p class="sub" style="margin:2px 0 0">Fator de adm. local ${num(c.fat,4)}</p></div>`;
+ if(SB==='crono'){renderCrono(o,c);pintaParGantt(o);pintaCurva(o,c)}else if(SB==='par')renderPar(o,c);else if(SB==='orc')renderOrc(o,c);else if(SB==='diario'){renderDiario(o,c);pagDiario()}else if(SB==='pran')renderPran(o,c);else if(SB==='rel')renderRel(o,c);else if(SB==='bol')renderBM(o,c);else if(SB==='adit')renderAd(o,c);else if(SB==='reaj')renderRj(o,c);else renderDados(o);
 }
 
 /* ===== Linha de base ===== */
@@ -1431,7 +1556,7 @@ function capaDiarios(o,L,cont){const a=L[0].data,b=L[L.length-1].data,tr=L.filte
  <table class="pt kv"><tr><td><small>Contrato</small>${esc(o.contrato||'—')}</td><td><small>Contratada</small>${esc(o.contratada||'—')}</td><td><small>Situação da obra em ${dtBR(b)}</small>${(()=>{const tot=c.total||1,ex=execValor(c,E1)/tot*100,pr=previstoAte(o,c,b)/tot*100,dv=ex-pr;return`<b>${dv<-10?'Atrasada':dv>10?'Adiantada':'No prazo'}</b> · previsto ${num(pr,1)}% · realizado ${num(ex,1)}%`})()}</td></tr>
  <tr><td><small>Período compreendido</small><b>${dtBR(a)} a ${dtBR(b)}</b></td><td><small>Registros</small>${L.length} (${tr} dia(s) trabalhado(s))</td><td><small>Dias corridos do contrato</small>${(cont.get(L[0].id)||{}).corr||'—'}º ao ${(cont.get(L[L.length-1].id)||{}).corr||'—'}º</td></tr></table>
  <h3>Tarefas e avanços no período</h3>
- ${TR?`<table class="pt cp-tr"><thead><tr><th>Tarefa</th><th>Descrição</th><th class="n">Antes do período</th><th class="n">Fim do período</th><th class="n">Avanço</th></tr></thead><tbody>${TR}</tbody></table><p class="cp-n">% executado acumulado pelas apurações do diário (antes do período: última apuração até ${dtBR(diaAntes(a))}; fim: última apuração até ${dtBR(b)}).</p>`:'<p class="tx">Nenhuma tarefa registrada no período.</p>'}
+ ${TR?`<table class="pt cp-tr"><thead><tr><th>Tarefa</th><th>Descrição</th><th class="n">Antes do período</th><th class="n">Fim do período</th><th class="n">Avanço</th></tr></thead><tbody>${TR}</tbody></table><p class="cp-n">% executado acumulado pelas apurações do diário (antes do período: última apuração até ${dtBR(diaAntes(a))}; fim: última apuração até ${dtBR(b)}).</p>`:'<p class="tx">Nenhuma tarefa registrada no período.</p>'}${txtParPer(o,a,b,true)}
  <h3>Condições de tempo no período</h3>${graficoClima(o,a,b)}
  <div class="cp-a"><p class="cp-d">Os signatários declaram ter tomado conhecimento dos registros do diário de obra no período acima, que constam nas páginas seguintes.</p>
  <div class="cp-g">${assin(2,'Contratada')}${assin(2,'Fiscalização')}</div></div>
@@ -1621,7 +1746,7 @@ function htmlRel(o,c,R,tela){if(preImpl(o,R.m))return htmlPre(o,R.m,tela?'Relat�
  <tr><td colspan="2"><small>Tempo (manhãs + tardes)</small>${Object.entries(R.clima).map(([k,v])=>esc(k)+' '+v).join(' · ')||'—'}</td><td><small>Efetivo médio por dia trabalhado</small>${num(R.efMed,1)}</td><td colspan="2"><small>Efetivo máximo num dia</small>${R.efMax}</td></tr></table>
  <div class="g2p"><div><h4>Efetivo médio por função</h4><table class="pt"><thead><tr><th>Função</th><th class="n">Média</th><th class="n">Máx.</th></tr></thead><tbody>${R.ef.map(x=>`<tr><td>${esc(x.nome)}</td><td class="n">${num(x.med,1)}</td><td class="n">${x.mx}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</tbody></table></div>
  <div><h4>Equipamentos (média por dia trabalhado)</h4><table class="pt"><thead><tr><th>Equipamento</th><th class="n">Média</th><th class="n">Dias</th></tr></thead><tbody>${R.eq.map(x=>`<tr><td>${esc(x.nome)}</td><td class="n">${num(x.med,1)}</td><td class="n">${x.d}</td></tr>`).join('')||'<tr><td colspan="3">—</td></tr>'}</tbody></table></div></div>
- <h4>Condições de tempo</h4>${graficoClima(o,R.ini,R.fim)}
+ <h4>Condições de tempo</h4>${graficoClima(o,R.ini,R.fim)}${txtParPer(o,R.ini,R.fim)}
  <h3>4. Comunicações e ocorrências</h3>
  <h4>Comunicações da fiscalização</h4>${lista(R.cf,'Nenhuma no período.')}
  <h4>Comunicações da contratada</h4>${lista(R.cc,'Nenhuma no período.')}
@@ -1715,7 +1840,7 @@ function renderGanttObras(L){const el=$('obGantt');const O=L.filter(o=>o.inicio)
  const x=s=>Math.max(0,Math.min(100,((new Date(s+'T12:00:00')-A)/864e5)/span*100)),w=(s,e)=>Math.max(0.3,x(e)-x(s)+100/span);
  const M=[];for(const d=new Date(A);d<=Bd;d.setMonth(d.getMonth()+1)){const e=new Date(d);e.setMonth(e.getMonth()+1,0);M.push({s:iso(d),e:iso(e),r:d.toLocaleDateString('pt-BR',{month:'short'}).replace('.',''),y:d.getMonth()===0||!M.length?String(d.getFullYear()).slice(2):''})}
  const grade=M.map((m,i)=>`<i class="gl${i%2?' od':''}" style="left:${x(m.s)}%;width:${w(m.s,m.e)}%"></i>`).join(''),hj=hojeISO(),hoje=hj>=iso(A)&&hj<=iso(Bd)?`<b class="hj" style="left:${x(hj)}%"></b>`:'';
- let h=`<div class="hg-r hg-hd"><div class="hg-l">Obra <span class="sub">— clique para ver as tarefas</span></div><div class="hg-t">${M.map(m=>`<span style="left:${x(m.s)}%;width:${w(m.s,m.e)}%">${m.r}${m.y?'/'+m.y:''}</span>`).join('')}</div></div>`;
+ let h=`<div class="hg-r hg-hd"><div class="hg-l">Obra <span class="sub">— clique para ver as tarefas</span></div><div class="hg-t">${(()=>{const ks=CEL()?Math.max(1,Math.ceil(M.length/5)):1;return M.map((m,i)=>i%ks?'':`<span style="left:${x(m.s)}%;width:${ks>1?Math.min(100-x(m.s),w(m.s,m.e)*ks):w(m.s,m.e)}%">${m.r}${ks>1?'/'+m.s.slice(2,4):m.y?'/'+m.y:''}</span>`).join('')})()}</div></div>`;
  O.forEach(o=>{const c=calc(o.id),tot=c.total||1,ex=execValor(c,execAte(o.id))/tot*100,pr=previstoAte(o,c,hj)/tot*100,fo=fimExec(o),ab=GEXP===o.id,dv=ex-pr,cl=hj<o.inicio?'':dv<-10?'atr':dv>10?'adi':'';
   h+=`<div class="hg-r hg-o${ab?' ab':''}" data-gx="${esc(o.id)}"><div class="hg-l"><span class="hg-tg">${ab?'▾':'▸'}</span><span class="hg-n">${esc(o.nome)}<small>${esc(String(o.local||'').split('–')[0].trim())} · ${num(ex,0)}% exec.</small></span><button type="button" class="btn sm hg-ab" data-gab="${esc(o.id)}" title="Abrir a obra">Abrir</button></div>
   <div class="hg-t">${grade}${hoje}<span class="hb o ${cl}" style="left:${x(o.inicio)}%;width:${w(o.inicio,fo)}%" title="${esc(o.nome)}: ${dtBR(o.inicio)} a ${dtBR(fo)} · executado ${num(ex,1)}% · previsto (LB) ${num(pr,1)}%"><u style="width:${Math.min(100,ex)}%"></u>${hj>o.inicio&&hj<fo?`<em style="left:${Math.min(100,pr)}%"></em>`:''}</span></div></div>`;
@@ -1791,7 +1916,7 @@ $('adF').onsubmit=e=>{e.preventDefault();if(RO())return;const M=ADR.filter(r=>r.
  M.forEach(r=>{if(r.tipo==='novo'){const id=OBRA+'|'+r.cod;delete DADOS.excluidas[id];DADOS.itens.push({id,obra:OBRA,cod:r.cod,desc:r.desc,un:r.un,qtd:r.q1,pu:r.p1,total:r2(r.q1*r.p1),adm:!!r.adm,alterado:t});r.id=id}
   else{const i=DADOS.itens.find(x=>x.id===r.id);if(i)Object.assign(i,{qtd:r.q1,pu:r.p1,total:r2(r.q1*r.p1),alterado:t})}});
  const cv=convAd();if(!Number.isFinite(cv)){$('adErr').textContent='Informe os índices para converter os preços dos serviços incluídos para a data-base do contrato.';return}
- const pz=parseInt($('adPrazo').value,10)||0,vg=parseInt($('adVig').value,10)||0;if(pz){if(!+o.prazoDias)o.prazoDias=difDias(o.inicio,fimExec(o))+1;o.prazoDias=+o.prazoDias+pz}if(vg&&o.vigIni){if(!+o.vigDias&&o.vigFim)o.vigDias=difDias(o.vigIni,o.vigFim)+1;o.vigDias=+o.vigDias+vg}sincPrazo(o);o.alterado=t;const s=somaAd(M),sb=somaAd(M,cv),seF=usaEfo(o)?somaAd(M,cv,true):{ac:0,su:0};if(!usaEfo(o))M.forEach(r=>delete r.efo);
+ const pz=parseInt($('adPrazo').value,10)||0,vg=parseInt($('adVig').value,10)||0;if(pz){if(!+o.prazoDias)o.prazoDias=difDias(o.inicio,fimExec0(o))+1;o.prazoDias=+o.prazoDias+pz}if(vg&&o.vigIni){if(!+o.vigDias&&o.vigFim)o.vigDias=difDias(o.vigIni,o.vigFim)+1;o.vigDias=+o.vigDias+vg}sincPrazo(o);o.alterado=t;const s=somaAd(M),sb=somaAd(M,cv),seF=usaEfo(o)?somaAd(M,cv,true):{ac:0,su:0};if(!usaEfo(o))M.forEach(r=>delete r.efo);
  DADOS.aditivos=DADOS.aditivos||[];DADOS.aditivos.push({id:OBRA+'|'+novoId('ad'),em:t,obra:OBRA,num:$('adNum').value.trim(),data:$('adData').value,desc:$('adDesc').value.trim(),prazo:pz,vig:vg,mud:M.map(r=>({...r})),acres:r2(s.ac),supr:r2(s.su),acresB:r2(sb.ac),suprB:r2(sb.su),acresEfoB:r2(seF.ac),suprEfoB:r2(seF.su),dbNovos:$('adDbN').value||o.dataBase||'',iBase:cv!==1?lerNum($('adIb').value):null,iNovos:cv!==1?lerNum($('adIx').value):null,conv:cv,valorAntes:r2(antes),valorDepois:r2(calc(OBRA).total),autor:EU()||'—',alterado:t});
  const nv=M.filter(r=>r.tipo==='novo').length;$('dAd').close();renderObra();Store.touch();Store_msg('Aditivo registrado: '+M.length+' alteração(ões). Revise o cronograma executivo (vínculos, tarefas e prazos) e registre a nova linha de base.')};
 function desfazAditivo(id){const a=(DADOS.aditivos||[]).find(x=>x.id===id),o=DADOS.obras.find(x=>x.id===OBRA);if(!a)return;const t=agora();
@@ -1983,7 +2108,7 @@ const souPrincipal=()=>!window.BASE_RO&&(typeof window.souPrincipal==='function'
 let ADM=false;
 function pintaCtBtn(){const b=$('cfgBtn');b.hidden=!(souPrincipal()||ADM);if(b.hidden&&$('ct').open)$('ct').close();
  if(window.AdminSite&&!pintaCtBtn.feito){pintaCtBtn.feito=1;AdminSite.pode().then(v=>{ADM=!!v;if(ADM)pintaCtBtn()}).catch(()=>{})}}
-$('cfgBtn').onclick=()=>{if(!souPrincipal()&&!ADM)return;{const bi=typeof window.baseInfo==='function'?window.baseInfo():null,dono=typeof window.souDono==='function'&&window.souDono()&&!!bi;$('bxBloco').hidden=!dono;if(dono){$('bxNome').textContent=bi.nome||'';$('bxConf').value='';$('bxMsg').textContent='';$('bxGo').disabled=true}}const ok=!!(window.Acessos&&Acessos.pode());$('acBloco').hidden=!souPrincipal();$('acSem').hidden=ok;$('acCom').hidden=!ok;$('acMsg').textContent='';$('admBloco').hidden=!ADM;$('ct').showModal();if(ok)acListar();if(ADM)admAbrir()};
+$('cfgBtn').onclick=()=>{if(!souPrincipal()&&!ADM)return;rgPinta();{const bi=typeof window.baseInfo==='function'?window.baseInfo():null,dono=typeof window.souDono==='function'&&window.souDono()&&!!bi;$('bxBloco').hidden=!dono;if(dono){$('bxNome').textContent=bi.nome||'';$('bxConf').value='';$('bxMsg').textContent='';$('bxGo').disabled=true}}const ok=!!(window.Acessos&&Acessos.pode());$('acBloco').hidden=!souPrincipal();$('acSem').hidden=ok;$('acCom').hidden=!ok;$('acMsg').textContent='';$('admBloco').hidden=!ADM;$('ct').showModal();if(ok)acListar();if(ADM)admAbrir()};
 function acMsg(t,erro){$('acMsg').innerHTML=t?`<span class="${erro?'late':'ok'}">${esc(t)}</span>`:''}
 const ROLE_T={substituto:'writer',membro:'writer',externo:'writer',leitor:'reader'};
 function salvaUsuario(email,g){email=String(email||'').toLowerCase();if(!email)return;DADOS.usuarios=DADOS.usuarios||[];let u=usuarioDe(email);
@@ -2033,7 +2158,7 @@ async function admAbrir(){admMsg('');const cf=AdminSite.configurado();$('admSem'
  if(!cf){$('admCfg').disabled=false;return}
  $('admLs').innerHTML='<span class="sub">Carregando…</span>';
  try{ADM_L=await AdminSite.ler();admPinta()}catch(x){$('admLs').innerHTML='';admMsg('Não consegui ler a lista ('+esc(x.message||'erro')+').',true)}}
-function admPinta(){const L=ADM_L||{admins:[],criadores:[]};const eu=EU();
+function admPinta(){const L=ADM_L||{admins:[],criadores:[]};const eu=EU();$('admCont').value=L.contato||'';$('admCont').placeholder=eu||'e-mail';
  const it=(e,k)=>`<span class="eq-p">${esc(e)}${k==='admins'?' <i class="sub">(administrador)</i>':''}${e===eu&&k==='admins'?'':`<button type="button" class="eq-x" data-admx="${k}" data-adme="${esc(e)}" aria-label="Retirar ${esc(e)}">×</button>`}</span>`;
  $('admLs').innerHTML=(L.admins||[]).map(e=>it(e,'admins')).join('')+(L.criadores||[]).map(e=>it(e,'criadores')).join('')||'<span class="sub">Ninguém além de você.</span>'}
 async function admSalva(L,msg){try{ADM_L=await AdminSite.salvar(L);admPinta();admMsg(msg)}catch(x){admMsg('Não consegui gravar ('+esc(x.message||'erro')+').',true)}}
@@ -2197,6 +2322,152 @@ $('gerOk').onclick=()=>{if(RO()||!GER.P)return;const o=DADOS.obras.find(x=>x.id=
  if($('gerLb').checked){const tar={};novas.forEach(x=>tar[x.id]={ini:x.ini,fim:x.fim});o.linhasBase=(o.linhasBase||[]).concat([{em:t,autor:EU()||'—',motivo:GER.cff?'Cronograma físico-financeiro do contrato (tarefas geradas)':'Tarefas geradas a partir do orçamento',tarefas:tar}]);o.alterado=t}
  $('dGer').close();renderObra();renderObras();Store.touch();Store_msg(novas.length+' tarefa(s) gerada(s). Revise nomes, meses e vínculos no Cronograma executivo.')};
 
+/* ===== Paralisações (05/12): ordem de paralisação → ordem de reinício. Total: suspende o relógio do prazo de execução (art. 115, §5º, Lei 14.133/2021); parcial: marca tarefas e, se escolhido, desloca só essas ===== */
+const MOT_PAR=['Chuvas / condições climáticas','Falta de recursos orçamentários ou financeiros','Interferência ou pendência de projeto','Decisão da Administração','Ordem judicial ou de órgão de controle','Licença, alvará ou questão ambiental','Outro'];
+const parDa=o=>(o&&o.paralisacoes||[]).slice().sort((a,b)=>String(a.ini).localeCompare(String(b.ini)));
+const parAberta=o=>parDa(o).find(p=>p.tipo==='total'&&!p.fim&&p.ini<=hojeISO())||null;
+const fimPar=p=>p.fim?addDias(p.fim,-1):hojeISO(); /* último dia parado: véspera do reinício, ou hoje se ainda parada */
+function diasPar(p,ate){const b=fimPar(p),e=ate&&ate<b?ate:b;return e<p.ini?0:difDias(p.ini,e)+1}
+const valePara=(p,tid)=>p.tipo==='total'||(p.desloca&&tid&&(p.tarefas||[]).includes(tid));
+function efData(o,data,tid){if(!data||!(o&&o.paralisacoes&&o.paralisacoes.length))return data;let n=0;parDa(o).forEach(p=>{if(valePara(p,tid)&&data>=p.ini)n+=diasPar(p,data)});return n?addDias(data,-n):data}
+function diasParTot(o){return parDa(o).filter(p=>p.tipo==='total').reduce((s,p)=>s+diasPar(p),0)}
+const emPar=(o,d)=>parDa(o).some(p=>p.tipo==='total'&&d>=p.ini&&d<=fimPar(p));
+function mesParado(o,m){const a=iniMes(o,m),b=[fimMes(o,m),hojeISO()].sort()[0];if(!a||b<a)return false;for(let d=a;d<=b;d=addDias(d,1))if(!emPar(o,d))return false;return true}
+function pendPar(o){const P=[],pa=parAberta(o);if(pa)P.push(['me',`Obra paralisada desde ${dtBR(pa.ini)} (${diasPar(pa)} dia(s)): registrar o reinício quando houver`]);
+ if(o.vigFim&&o.inicio){const f=fimExec(o);if(f>o.vigFim)P.push(['me',`Término da execução (${dtBR(f)}${diasParTot(o)?', com as paralisações':''}) passa do fim da vigência (${dtBR(o.vigFim)}): avaliar aditivo de vigência`])}
+ return P}
+function txtParPer(o,a,b,capa){const L=parDa(o).filter(p=>p.ini<=b&&fimPar(p)>=a);if(!L.length)return'';
+ const li=L.map(p=>{const i=p.ini<a?a:p.ini,f=fimPar(p)>b?b:fimPar(p),n=difDias(i,f)+1,tn=p.tipo==='total'?'total':'parcial ('+(p.tarefas||[]).map(t=>{const x=(DADOS.tarefas||[]).find(y=>y.id===t);return x?x.cod:''}).filter(Boolean).join(', ')+')';
+  return`<li>Paralisação ${tn} de ${dtBR(p.ini)} ${p.fim?'a '+dtBR(fimPar(p))+' (reinício em '+dtBR(p.fim)+')':'até hoje, sem reinício'}${p.doc?' – '+esc(p.doc):''}: ${esc(p.motivo||'')}${p.obs?' – '+esc(p.obs):''}. <b>${n} dia(s) no período.</b></li>`}).join('');
+ return`${capa?'<h3>Paralisações no período</h3>':'<h4>Paralisações</h4>'}<ul class="tx">${li}</ul>`}
+function renderPar(o,c){const L=parDa(o),ro=RO(),nt=diasParTot(o);
+ $('parRes').innerHTML=o.inicio?`Prazo de execução: <b>${+o.prazoDias?o.prazoDias+' dias':(o.prazoMeses||'—')+' meses'}</b> (com aditivos) + <b>${nt} dia(s)</b> de paralisação total = término em <b>${dtBR(fimExec(o))}</b>${o.vigFim?` · vigência até ${dtBR(o.vigFim)}${fimExec(o)>o.vigFim?' <span class="late">(o término passa da vigência)</span>':''}`:''}`:'Informe o início da execução em Dados da obra.';
+ $('parNovo').disabled=!!parAberta(o)||!o.inicio;$('parNovo').title=parAberta(o)?'Há uma paralisação total em aberto: registre antes o reinício':'';
+ $('parLista').innerHTML=L.length?`<div class="tw"><table class="vt"><thead><tr><th>Paralisação</th><th>Reinício</th><th class="n">Dias</th><th>Tipo</th><th>Motivo</th><th></th></tr></thead><tbody>${L.slice().reverse().map(p=>`<tr><td>${dtBR(p.ini)}${p.doc?`<br><span class="sub">${esc(p.doc)}</span>`:''}</td><td>${p.fim?dtBR(p.fim)+(p.docRei?`<br><span class="sub">${esc(p.docRei)}</span>`:''):'<span class="late">em aberto</span>'}</td><td class="n">${diasPar(p)}</td><td>${p.tipo==='total'?'Total':'Parcial: '+esc((p.tarefas||[]).map(t=>{const x=c.T.find(y=>y.id===t);return x?x.cod:'?'}).join(', '))+(p.desloca?' <span class="pill">desloca</span>':'')}</td><td>${esc(p.motivo||'')}${p.obs?`<br><span class="sub">${esc(p.obs)}</span>`:''}</td><td style="white-space:nowrap">${ro?'':`${p.fim?'':`<button type="button" class="btn sm pri" data-par-rei="${esc(p.id)}">Registrar reinício</button> `}<button type="button" class="btn sm" data-par-ed="${esc(p.id)}">Editar</button> <button type="button" class="btn sm" data-par-rm="${esc(p.id)}">Excluir</button>`}</td></tr>`).join('')}</tbody></table></div>`:'<p class="sub">Nenhuma paralisação registrada.</p>'}
+let PAR_ED=null;
+function abrePar(id,rei){const o=DADOS.obras.find(x=>x.id===OBRA),p=id?parDa(o).find(x=>x.id===id):null;PAR_ED=id||null;
+ $('dParT').textContent=rei?'Registrar reinício':p?'Editar paralisação':'Nova paralisação';
+ $('paMot').innerHTML=MOT_PAR.map(m=>`<option>${esc(m)}</option>`).join('');
+ $('paIni').value=p?p.ini:hojeISO();$('paDoc').value=p?p.doc||'':'';$('paMot').value=p&&MOT_PAR.includes(p.motivo)?p.motivo:p?'Outro':MOT_PAR[0];$('paObs').value=p?p.obs||'':'';
+ document.querySelector(`#dPar [name="paTipo"][value="${p?p.tipo:'total'}"]`).checked=true;$('paDesl').checked=p?!!p.desloca:true;
+ $('paTar').innerHTML=tarefasDa(OBRA).map(t=>`<label><input type="checkbox" value="${esc(t.id)}"${p&&(p.tarefas||[]).includes(t.id)?' checked':''}> <b>${esc(t.cod)}</b> ${esc(t.nome)}</label>`).join('')||'<p class="sub">Nenhuma tarefa no cronograma.</p>';
+ $('paFim').value=p&&p.fim?p.fim:rei?hojeISO():'';$('paDocR').value=p?p.docRei||'':'';$('paReiBox').hidden=!(rei||(p&&p.fim));
+ $('paDados').hidden=!!rei;$('paErr').textContent='';pintaParTipo();$('dPar').showModal();(rei?$('paFim'):$('paIni')).focus()}
+function pintaParTipo(){const par=document.querySelector('#dPar [name="paTipo"]:checked').value==='parcial';$('paParc').hidden=!par;$('paDicaT').hidden=par}
+$('parNovo').onclick=()=>{if(!RO())abrePar(null,false)};
+$('dPar').addEventListener('change',e=>{if(e.target.name==='paTipo')pintaParTipo()});
+$('parLista').addEventListener('click',e=>{const b=e.target.closest('[data-par-rei],[data-par-ed],[data-par-rm]');if(!b||RO())return;const o=DADOS.obras.find(x=>x.id===OBRA);
+ if(b.dataset.parRei)return abrePar(b.dataset.parRei,true);if(b.dataset.parEd)return abrePar(b.dataset.parEd,false);
+ const p=parDa(o).find(x=>x.id===b.dataset.parRm);if(!p||!confirm('Excluir a paralisação de '+dtBR(p.ini)+'? O prazo e o previsto voltam a ser calculados sem ela.'))return;
+ o.paralisacoes=o.paralisacoes.filter(x=>x.id!==p.id);o.alterado=agora();renderObra();renderObras();Store.touch()});
+$('paF').onsubmit=e=>{e.preventDefault();if(RO())return;const o=DADOS.obras.find(x=>x.id===OBRA),p0=PAR_ED?parDa(o).find(x=>x.id===PAR_ED):null,er=t=>{$('paErr').textContent=t};
+ const tipo=document.querySelector('#dPar [name="paTipo"]:checked').value,ini=$('paIni').value,fim=$('paReiBox').hidden?(p0&&p0.fim)||'':$('paFim').value,tar=[...$('paTar').querySelectorAll('input:checked')].map(i=>i.value);
+ if(!ini)return er('Informe a data da paralisação.');if(o.inicio&&ini<o.inicio)return er('A paralisação não pode ser antes do início da execução ('+dtBR(o.inicio)+').');
+ if(!$('paReiBox').hidden&&!fim)return er('Informe a data do reinício.');if(fim&&fim<=ini)return er('O reinício deve ser depois da data da paralisação.');if(fim&&fim>addDias(hojeISO(),1))return er('O reinício não pode ser uma data futura.');
+ if(tipo==='parcial'&&!tar.length)return er('Marque as tarefas paralisadas.');
+ if(tipo==='total'){const f1=fim?addDias(fim,-1):'9999-12-31';const choca=parDa(o).find(q=>q.id!==PAR_ED&&q.tipo==='total'&&q.ini<=f1&&(q.fim?addDias(q.fim,-1):'9999-12-31')>=ini);if(choca)return er('Este período se sobrepõe à paralisação total de '+dtBR(choca.ini)+'.')}
+ const p=Object.assign(p0||{id:novoId('pz'),autor:EU()||'—',em:agora()},{ini,fim,doc:$('paDoc').value.trim(),docRei:fim?$('paDocR').value.trim():'',motivo:$('paMot').value,obs:$('paObs').value.trim(),tipo,tarefas:tipo==='parcial'?tar:[],desloca:tipo==='parcial'&&$('paDesl').checked,alterado:agora()});
+ if(!p0)o.paralisacoes=(o.paralisacoes||[]).concat([p]);o.alterado=agora();sincPrazo(o);$('dPar').close();renderObra();renderObras();Store.touch()};
+/* faixa hachurada no cronograma executivo nos dias paralisados (total: todas as tarefas; parcial: as afetadas) */
+function pintaParGantt(o){const L=parDa(o);let nota=$('crParN');if(!nota){nota=document.createElement('p');nota.id='crParN';nota.className='sub';$('gt').parentElement.before(nota)}
+ const nt=diasParTot(o);nota.hidden=!L.length;nota.innerHTML=L.length?`<span class="pz-lg"></span> Paralisações${nt?`: ${nt} dia(s) de paralisação total, somados ao prazo de execução`:''}. O previsto da linha de base para durante a paralisação (nas parciais com deslocamento, só para as tarefas afetadas) e segue depois do reinício; as barras mostram os meses do cronograma.`:'';
+ if(!L.length||!o.inicio)return;document.querySelectorAll('#gt tr[data-tk]').forEach(r=>{const tid=r.dataset.tk;L.forEach(p=>{if(p.tipo!=='total'&&!(p.tarefas||[]).includes(tid))return;const a=p.ini,b=fimPar(p);
+  r.querySelectorAll('td.c[data-m]').forEach(td=>{const m=+td.dataset.m,ma=iniMes(o,m),mb=fimMes(o,m);if(b<ma||a>mb)return;const n=difDias(ma,mb)+1,x0=difDias(ma,a>ma?a:ma),x1=difDias(ma,b<mb?b:mb)+1;
+   const d=document.createElement('span');d.className='pz'+(p.tipo==='total'?'':' pc');d.style.left=(x0/n*100)+'%';d.style.width=((x1-x0)/n*100)+'%';d.title=(p.tipo==='total'?'Paralisação total':'Paralisação parcial')+' de '+dtBR(p.ini)+(p.fim?' a '+dtBR(fimPar(p)):' (em aberto)');td.appendChild(d)})})})}
+
+/* ===== Curva S e tendência de término (05/12) — na aba Cronograma, alternando com o Gantt ===== */
+let CRV='gantt';try{CRV=sessionStorage.getItem('app_crv')||'gantt'}catch(e){}
+/* projeção pelo tempo ganho (earned schedule): ES = momento em que o previsto da linha de base atingiu o executado de hoje; IDP(t) = ES ÷ tempo decorrido; dias em tempo efetivo (sem as paralisações totais) */
+function curvaDados(o,c){const tot=c.total,hj=hojeISO();if(!o.inicio||!tot||hj<o.inicio)return null;
+ const ef=d=>difDias(o.inicio,efData(o,d)),fe=fimExec(o),lim=addDias(fe,400);
+ /* previsto acumulado por dia efetivo, até chegar a 100% */
+ const pv=[];let fimLb='';for(let d=o.inicio;d<=lim;d=addDias(d,1)){const e=ef(d);if(pv[e]===undefined){pv[e]=previstoAte(o,c,d)/tot;if(pv[e]>=0.9995){fimLb=d;break}}}
+ const pdEf=pv.length-1,ev=execValor(c,execAte(o.id,hj))/tot,atEf=ef(hj)+1;
+ let esEf=0;while(esEf<pdEf&&pv[esEf]<ev-1e-9)esEf++;if(esEf>0&&pv[esEf]>ev){const a=pv[esEf-1],b=pv[esEf];esEf=esEf-1+(b>a?(ev-a)/(b-a):0)}
+ const R={tot,hj,ev,pvHoje:previstoAte(o,c,hj)/tot,fe,fimLb,pdEf,atEf,esEf,pv,par:diasParTot(o)};
+ if(ev>=0.9995){R.concl=true;return R}
+ if(ev>0&&esEf>0){R.idp=esEf/atEf;const dur=Math.round(pdEf/R.idp);R.tendEs=addDias(o.inicio,dur+R.par);R.durEs=dur}
+ /* ritmo recente: avanço dos últimos 90 dias (descontados dias de paralisação total) */
+ {const d0=addDias(hj,-90),e0=execValor(c,execAte(o.id,d0))/tot,dias=Math.max(1,ef(hj)-ef(d0<o.inicio?o.inicio:d0));const v=(ev-e0)/dias;R.ritmo=v;if(v>1e-6)R.tendRit=addDias(hj,Math.ceil((1-ev)/v)+(parAberta(o)?0:0))}
+ return R}
+function svgCurva(o,c,R){const W=960,H=360,L=48,Rm=16,T=16,B=44,dEnd=[R.fe,R.fimLb,R.tendEs,R.tendRit].filter(Boolean).sort().pop(),xMax=Math.max(difDias(o.inicio,dEnd)+15,30);
+ const X=d=>L+(W-L-Rm)*Math.min(1,Math.max(0,difDias(o.inicio,d)/xMax)),Y=p=>T+(H-T-B)*(1-Math.min(1.02,Math.max(0,p)));
+ let g='';for(let p=0;p<=100;p+=20)g+=`<line x1="${L}" x2="${W-Rm}" y1="${Y(p/100)}" y2="${Y(p/100)}" stroke="var(--ln)"/><text x="${L-6}" y="${Y(p/100)+4}" text-anchor="end" font-size="11" fill="var(--mu)">${p}%</text>`;
+ const nM=Math.ceil(xMax/30.4)+1,passo=Math.max(1,Math.ceil(nM/14));for(let m=1;m<=nM;m+=passo){const d=iniMes(o,m);if(difDias(o.inicio,d)>xMax)break;g+=`<line x1="${X(d)}" x2="${X(d)}" y1="${T}" y2="${H-B}" stroke="var(--ln)" stroke-dasharray="2 4"/><text x="${X(d)+3}" y="${H-B+16}" font-size="11" fill="var(--mu)">${esc(rotMes(o,m))}</text>`}
+ parDa(o).filter(p=>p.tipo==='total').forEach(p=>{const a=X(p.ini),b=X(addDias(fimPar(p),1));g+=`<rect x="${a}" y="${T}" width="${Math.max(1,b-a)}" height="${H-T-B}" fill="url(#crvPz)"><title>Paralisação ${dtBR(p.ini)}${p.fim?' a '+dtBR(fimPar(p)):' (em aberto)'}</title></rect>`});
+ /* previsto (linha de base) */
+ const ptsPv=[];for(let d=o.inicio,k=0;k<4000;k++){ptsPv.push([X(d),Y(previstoAte(o,c,d)/R.tot)]);if(R.fimLb&&d>=R.fimLb)break;if(difDias(o.inicio,d)>xMax)break;d=addDias(d,7)}
+ if(R.fimLb)ptsPv.push([X(R.fimLb),Y(1)]);
+ /* realizado: semanal até hoje */
+ const ptsEx=[];for(let d=o.inicio;d<R.hj;d=addDias(d,7))ptsEx.push([X(d),Y(execValor(c,execAte(o.id,d))/R.tot)]);ptsEx.push([X(R.hj),Y(R.ev)]);
+ /* tendência (tempo ganho): segue a forma da linha de base no ritmo IDP */
+ let ptsT=[];if(R.tendEs){const dias=difDias(R.hj,R.tendEs);for(let k=0;k<=dias;k+=7){const e=Math.min(R.pdEf,R.esEf+k*R.idp);const i=Math.floor(e),f=e-i,p=i>=R.pdEf?1:R.pv[i]+(R.pv[i+1]-R.pv[i])*f;ptsT.push([X(addDias(R.hj,k)),Y(p)])}ptsT.push([X(R.tendEs),Y(1)])}
+ const ln=(P,cor,ex)=>`<polyline points="${P.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="none" stroke="${cor}" stroke-width="2.4" stroke-linejoin="round" ${ex||''}/>`;
+ const vl=(d,cor,txt,dy)=>{if(!d)return'';const x=X(d),fim=x>W-Rm-130;return`<line x1="${x}" x2="${x}" y1="${T}" y2="${H-B}" stroke="${cor}" stroke-width="1.4" stroke-dasharray="5 4"/><text x="${fim?x-4:x+4}" text-anchor="${fim?'end':'start'}" y="${T+12+(dy||0)}" font-size="11" font-weight="700" fill="${cor}">${txt}</text>`};
+ const atr=R.tendEs&&R.tendEs>R.fe;
+ return`<svg viewBox="0 0 ${W} ${H}" class="crv-svg" role="img" aria-label="Curva S: previsto, realizado e tendência"><defs><pattern id="crvPz" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="4" height="8" fill="rgba(196,138,22,.28)"/></pattern></defs>${g}
+  ${ln(ptsPv,'var(--mu)')}${ptsT.length?ln(ptsT,atr?'var(--r)':'var(--g)','stroke-dasharray="7 5"'):''}${ln(ptsEx,'var(--pos)')}
+  <circle cx="${X(R.hj)}" cy="${Y(R.ev)}" r="4.5" fill="var(--pos)"/>
+  ${vl(R.hj,'var(--tx)','hoje',0)}${vl(R.fe,'var(--mu)','término contratual '+dtBR(R.fe),16)}${R.tendEs?vl(R.tendEs,atr?'var(--r)':'var(--g)','tendência '+dtBR(R.tendEs),32):''}</svg>`}
+function pintaCurva(o,c){const cv=CRV==='curva';document.querySelectorAll('#crVista [data-crv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.crv===CRV));
+ $('gt').parentElement.hidden=cv;const n=$('crParN');if(n&&cv)n.hidden=true;$('crCurva').hidden=!cv;$('crNotaG').hidden=cv;if(!cv)return;
+ const R=curvaDados(o,c);if(!R){$('crCurva').innerHTML=`<p class="sub">${!o.inicio?'Informe o início da execução em Dados da obra.':!c.total?'Importe o orçamento e monte o cronograma.':'A execução ainda não começou.'}</p>`;return}
+ const dif=R.tendEs?difDias(R.fe,R.tendEs):0,difR=R.tendRit?difDias(R.fe,R.tendRit):null,cl=d=>d>0?'late':'ok',tx=d=>d>0?`${d} dia(s) depois do término contratual`:d<0?`${-d} dia(s) antes do término contratual`:'no término contratual';
+ $('crCurva').innerHTML=`<div class="crv-k">
+  <div class="card"><p class="kl">Executado × previsto (linha de base)</p><p class="kv">${num(R.ev*100,1)}% <span class="sub" style="font-size:14px">× ${num(R.pvHoje*100,1)}%</span></p><p class="sub" style="margin:2px 0 0">desvio ${R.ev>=R.pvHoje?'+':''}${num((R.ev-R.pvHoje)*100,1)} p.p.</p></div>
+  <div class="card"><p class="kl">Término contratual</p><p class="kv">${dtBR(R.fe)}</p><p class="sub" style="margin:2px 0 0">${R.par?'inclui '+R.par+' dia(s) de paralisação':'prazo de execução com aditivos'}</p></div>
+  <div class="card"><p class="kl">Tendência pelo desempenho acumulado</p>${R.concl?'<p class="kv ok">Concluída</p>':R.tendEs?`<p class="kv ${cl(dif)}">${dtBR(R.tendEs)}</p><p class="sub" style="margin:2px 0 0">${tx(dif)} · índice de prazo ${num(R.idp,2)}</p>`:'<p class="kv">—</p><p class="sub" style="margin:2px 0 0">sem execução registrada</p>'}</div>
+  <div class="card"><p class="kl">Tendência pelo ritmo dos últimos 90 dias</p>${R.concl?'<p class="kv ok">Concluída</p>':R.tendRit?`<p class="kv ${cl(difR)}">${dtBR(R.tendRit)}</p><p class="sub" style="margin:2px 0 0">${tx(difR)} · ${num(R.ritmo*3040,1)} p.p./mês</p>`:'<p class="kv late">—</p><p class="sub" style="margin:2px 0 0">sem avanço nos últimos 90 dias</p>'}</div></div>
+  <div class="crv-w">${svgCurva(o,c,R)}</div>
+  <p class="crv-lg"><span><i style="background:var(--mu)"></i>Previsto – linha de base</span><span><i style="background:var(--pos)"></i>Realizado (diário)</span>${R.tendEs?`<span><i class="tr" style="border-color:${dif>0?'var(--r)':'var(--g)'}"></i>Tendência</span>`:''}${parDa(o).some(p=>p.tipo==='total')?'<span><i class="pz-lg"></i>Paralisação</span>':''}</p>
+  <p class="dica">Tendência pelo desempenho acumulado: compara o executado de hoje com o momento em que a linha de base previa esse mesmo percentual (tempo ganho). O índice de prazo é esse tempo dividido pelo tempo decorrido (1,00 = em dia; abaixo de 1 = atrasada), e o restante da obra é projetado na forma da linha de base, nesse ritmo. Tendência pelo ritmo recente: o avanço médio dos últimos 90 dias, mantido até 100%. Os dias de paralisação total não contam como tempo decorrido. É uma estimativa para apoiar a fiscalização, não substitui a análise do cronograma.</p>`}
+$('crVista').addEventListener('click',e=>{const b=e.target.closest('[data-crv]');if(!b)return;CRV=b.dataset.crv;try{sessionStorage.setItem('app_crv',CRV)}catch(x){}renderObra()});
+
+/* ===== Celular (05/12): rodapé compacto, pendências com atalho, lista de diários em páginas, cronograma geral empilhado ===== */
+const CEL=()=>window.matchMedia('(max-width:700px)').matches;
+/* rodapé: no celular, uma linha (salvamento + "Mais") */
+(()=>{const b=document.createElement('button');b.type='button';b.id='stMais';b.setAttribute('aria-expanded','false');b.textContent='Mais';b.onclick=()=>{const ab=$('stBar').classList.toggle('aberto');b.setAttribute('aria-expanded',ab);b.textContent=ab?'Fechar':'Mais'};$('stBar').insertBefore(b,$('stMsg').nextSibling)})();
+/* pendência → aba da obra onde se resolve */
+function abaPend(t){return/paralisad/i.test(t)?'par':/vigência|avaliar aditivo/i.test(t)?'adit':/revisar após aditivo/i.test(t)?'crono':/reajuste/i.test(t)?'reaj':/implanta/i.test(t)?'dados':/diário|fechamento/i.test(t)?'diario':'dados'}
+function vaiPend(oid,aba){abrirObra(oid);sbTab(aba);renderObra();window.scrollTo(0,0)}
+document.addEventListener('click',e=>{const p=e.target.closest('[data-pdgo]');if(p){e.stopPropagation();const [oid,aba]=p.dataset.pdgo.split('§');return vaiPend(oid,aba)}
+ const v=e.target.closest('[data-vpend]');if(v){e.stopPropagation();HV='pend';HF='';try{sessionStorage.setItem('app_hv',HV);sessionStorage.setItem('app_hf','')}catch(x){}renderObras();const c=document.querySelector(`#obPend [data-pdo="${CSS.escape(v.dataset.vpend)}"]`);if(c)c.scrollIntoView({block:'start'});window.scrollBy(0,-70)}},true);
+/* diário: lista em páginas de 20 */
+let DIN=20,DIN_OB=null;
+function pagDiario(){if(DIN_OB!==OBRA){DIN=20;DIN_OB=OBRA}const C=[...$('diLista').children].filter(x=>x.classList.contains('card'));C.forEach((x,i)=>x.hidden=i>=DIN);
+ let b=$('diMais');if(C.length>DIN){if(!b){b=document.createElement('button');b.type='button';b.id='diMais';b.className='btn di-mais';b.onclick=()=>{DIN+=20;pagDiario()}}$('diLista').appendChild(b);b.textContent=`Mostrar mais ${Math.min(20,C.length-DIN)} registro(s) · ${DIN} de ${C.length}`}else if(b)b.remove()}
+$('diExpTg').onclick=()=>{const ab=document.querySelector('.di-sel').classList.toggle('aberto');$('diExpTg').setAttribute('aria-expanded',ab)};
+window.matchMedia('(max-width:700px)').addEventListener('change',()=>{if(!$('pgObras').hidden)renderObras()});
+
+$('admContS').onclick=async()=>{const v=$('admCont').value.trim().toLowerCase();if(v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){admMsg('E-mail inválido.',true);return}$('admContS').disabled=true;await admSalva(Object.assign({},ADM_L||{},{contato:v}),v?'Os pedidos de autorização para criar bases vão para '+esc(v)+'.':'Sem e-mail definido: os pedidos vão para o e-mail principal do config.js (se houver).');$('admContS').disabled=false};
+/* ===== Lista de bases do site (09/12): o dono vê se a base está na lista usada nos pedidos de acesso e pode incluí-la ===== */
+async function rgPinta(){const dono=typeof window.souDono==='function'&&window.souDono()&&window.RegBase;$('rgBloco').hidden=true;if(!dono)return;
+ let s;try{s=await window.RegBase.estado()}catch(e){return}if(!s.configurado)return;$('rgBloco').hidden=false;$('rgMsg').textContent='';
+ $('rgTx').innerHTML=s.registrada?'<span class="ok">Esta base está na lista do site.</span> Quem pede acesso a escolhe pelo nome, e o pedido chega para você.':s.dup?'<span class="late">Esta base não está na lista do site</span> e já existe outra base chamada "'+esc(s.dup.nome)+'". Para incluí-la, seria preciso outro nome.':'<span class="late">Esta base não está na lista do site</span> (foi criada antes da lista). Inclua-a para que as pessoas possam pedir acesso escolhendo pelo nome; o pedido chega para você.';
+ $('rgGo').hidden=s.registrada||!!s.dup}
+$('rgGo').onclick=async()=>{$('rgGo').disabled=true;$('rgMsg').textContent='Se aparecer a janela do Google Drive, confirme o arquivo "Registro de bases do site" (só na primeira vez).';
+ try{await window.RegBase.registrar();await rgPinta();$('rgMsg').textContent=''}catch(e){$('rgMsg').innerHTML='<span class="late">'+esc(e.message||'Não consegui incluir.')+'</span>'}$('rgGo').disabled=false};
+window.addEventListener('registro-pronto',()=>rgPinta());
+/* ===== Apagar orçamento ou cronograma da obra (11/12) ===== */
+let APG=null;
+function abreApg(tipo){if(RO())return;const o=DADOS.obras.find(x=>x.id===OBRA),I=itensDa(OBRA),T=tarefasDa(OBRA),adM=DADOS.aditivos.filter(a=>a.obra===OBRA&&(a.mud||[]).length),nLb=(o.linhasBase||[]).length,nDi=DADOS.diarios.filter(d=>d.obra===OBRA&&(d.servicos||[]).length).length;
+ APG={tipo};$('apgErr').textContent='';$('apgConf').value='';$('apgLbL').hidden=true;$('apgOk').disabled=true;
+ if(tipo==='orc'){$('dApgT').textContent='Apagar orçamento';
+  if(!I.length){$('apgTx').innerHTML='<p>Esta obra não tem orçamento.</p>';APG.bloq=true}
+  else if(adM.length){$('apgTx').innerHTML=`<p class="aviso">Há <b>${adM.length} aditivo(s)</b> com alterações na planilha. Eles dependem do orçamento atual: desfaça-os antes (aba Aditivos) para poder apagar o orçamento.</p>`;APG.bloq=true}
+  else{$('apgTx').innerHTML=`<p>Serão apagados os <b>${I.length} serviço(s)</b> do orçamento (${brl(calc(OBRA).total)}).</p><ul class="tx"><li>As <b>${T.length} tarefa(s)</b> do cronograma continuam, mas ficam <b>sem serviços vinculados</b>.</li><li>Os quantitativos medidos por serviço nos diários (preço unitário) e no retrato da implantação deixam de valer.</li><li>Depois, importe o orçamento de novo e refaça os vínculos (ou gere o cronograma básico).</li></ul>`;APG.bloq=false}}
+ else{$('dApgT').textContent='Apagar cronograma';
+  if(!T.length){$('apgTx').innerHTML='<p>Esta obra não tem tarefas no cronograma.</p>';APG.bloq=true}
+  else{$('apgTx').innerHTML=`<p>Serão apagadas as <b>${T.length} tarefa(s)</b> do cronograma executivo e os vínculos delas com o orçamento. O orçamento continua.</p><ul class="tx">${nDi?`<li>Os diários continuam, mas as apurações de % lançadas para essas tarefas (em ${nDi} diário(s)) deixam de valer.</li>`:''}<li>As áreas das pranchas ligadas a essas tarefas perdem a ligação.</li></ul>`;APG.bloq=false;
+   if(nLb){$('apgLbL').hidden=false;$('apgLbN').textContent=nLb;$('apgLb').checked=true}}}
+ $('apgConfL').hidden=APG.bloq;$('apgOk').hidden=APG.bloq;$('dApg').showModal();if(!APG.bloq)$('apgConf').focus()}
+$('orApg').onclick=()=>abreApg('orc');$('crApg').onclick=()=>abreApg('crono');
+$('apgConf').addEventListener('input',()=>{$('apgOk').disabled=$('apgConf').value.trim().toUpperCase()!=='APAGAR'});
+$('apgOk').onclick=()=>{if(RO()||!APG||APG.bloq||$('apgConf').value.trim().toUpperCase()!=='APAGAR')return;const o=DADOS.obras.find(x=>x.id===OBRA),t=agora();let n=0;
+ if(APG.tipo==='orc'){itensDa(OBRA).forEach(i=>{excluir('itens',i.id);n++});tarefasDa(OBRA).forEach(x=>{if((x.vinc||[]).length){x.vinc=[];x.alterado=t}});delete o.grupos;o.alterado=t;Store_msg(n+' serviço(s) do orçamento apagado(s).')}
+ else{tarefasDa(OBRA).forEach(x=>{excluir('tarefas',x.id);n++});if(!$('apgLbL').hidden&&$('apgLb').checked)o.linhasBase=[];(o.paralisacoes||[]).forEach(p=>{if(p.tipo==='parcial')p.tarefas=[]});o.alterado=t;Store_msg(n+' tarefa(s) apagada(s).')}
+ $('dApg').close();renderObra();renderObras();Store.touch()};
+
 /* ===== Implantação de obra já em execução (04/12): retrato na última medição feita fora da página ===== */
 let IMPL_ED=false,IMPL_SV=null;
 /* empreitada por preço unitário: distribui a quantidade acumulada de cada item pelas tarefas que o usam, na ordem do cronograma */
@@ -2221,6 +2492,7 @@ function renderImpl(o){const el=$('obImpl');if(!el)return;const I=implDe(o),pode
   ${ck(tOk,`3. Tarefas do cronograma executivo${tOk?`: ${c.T.length} tarefa(s)`:''}`,vai('crono','Ir ao Cronograma'))}
   ${ck(rOk,`4. Situação na última medição feita fora da página${rOk?`: medição nº ${R.med||R.mes} (mês ${R.mes}), <b>${num(ex/tot*100,1)}%</b> executado`:''}`,I&&!IMPL_ED?vai('ed','Editar'):'')}
   ${ck(true,`5. Aditivos anteriores (resumo): <b>${adR}</b> registrado(s)`,vai('ad','Ir para Aditivos'))}
+  ${ck(true,`5b. Paralisações anteriores (se houver): <b>${(o.paralisacoes||[]).length}</b> registrada(s)`,vai('par','Ir para Paralisações'))}
   ${an.length?ck(rjF===an.length,`6. Reajustes com anualidade até a última medição: <b>${rjF} de ${an.length}</b> registrado(s)`,vai('rj','Ir para Reajustes')):ck(!!dt,'6. Reajustes anteriores: '+(dt?'nenhuma anualidade até a última medição':'informe primeiro a situação na última medição (passo 4)'))}
   ${ck(!!lb,lb?`7. Linha de base vigente registrada${lb.doc?' (cronograma de '+dtBR(lb.doc)+')':''}`:'7. Linha de base vigente (o cronograma aprovado em vigor)',vai('lb',lb?'Ver linha de base':'Registrar linha de base'))}
  </ul>`;
@@ -2253,7 +2525,8 @@ function totImpl(){const el=$('imTot');if(!el)return;const L=leImpl(),ex=L.c.T.r
  el.innerHTML=`Executado acumulado: <b>${num(ex/tot*100,2)}%</b> (${brl(ex)})${ac.length?` · <span class="late">quantidade acima da contratada em: ${ac.map(esc).join(', ')}</span>`:''}`}
 $('obImpl').addEventListener('input',e=>{if(e.target.closest('[data-imp],[data-imq]'))totImpl()});
 document.addEventListener('click',e=>{const b=e.target.closest('#obImpl [data-impl],#obVoltaImpl');if(!b)return;const k=b.dataset.impl,o=DADOS.obras.find(x=>x.id===OBRA);if(!o)return;
- if(['orc','crono','ad','rj','lb'].includes(k))VOLTA_IMPL=true;
+ if(['orc','crono','ad','rj','lb','par'].includes(k))VOLTA_IMPL=true;
+ if(k==='par'){sbTab('par');renderObra();window.scrollTo(0,0);return}
  if(k==='volta'){sbTab('dados');renderObra();const c=$('obImpl');if(c)c.scrollIntoView({block:'start'});window.scrollBy(0,-80);return}
  if(k==='orc'||k==='crono'){sbTab(k);renderObra();window.scrollTo(0,0);return}
  if(k==='ad'){sbTab('adit');renderObra();window.scrollTo(0,0);return}
@@ -2294,7 +2567,7 @@ $('bxGo').onclick=async()=>{$('bxGo').disabled=true;$('bxMsg').textContent='Excl
 /* novo registro do diário: começa no dia mais antigo sem registro (ordem cronológica), contado do início da execução ou da implantação */
 function primeiroSemDiario(oid,cc){const o=DADOS.obras.find(x=>x.id===oid),hj=hojeISO();if(!o||!o.inicio||hj<o.inicio)return hj;const I=implDe(o);
  const ini=I?addDias(I.data,1):o.inicio,fim=hj,tem=new Set(cc?(DADOS.comunic||[]).filter(r=>r.obra===oid).map(r=>r.data):diariosDa(oid).map(d=>d.data));
- for(let d=ini;d<=fim;d=addDias(d,1))if(!tem.has(d))return d;return hj}
+ for(let d=ini;d<=fim;d=addDias(d,1))if(!tem.has(d)&&!emPar(o,d))return d;return hj}
 
 /* importar orçamento de planilha (.xlsx/.xls/.csv) — SheetJS carregado sob demanda; gera as linhas no formato da colagem */
 let IMPWB=null,IMPSH=null,IMP_CONF='',IMP_G={};
@@ -2428,6 +2701,15 @@ $('stFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)Store.
    <button type="button" class="lg-btn" id="lgGo"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.5 5.4 2.6 13.2l7.9 6.1C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.6 5.9c4.4-4.1 7-10.1 7-17.6z"/><path fill="#FBBC05" d="M10.5 28.7a14.5 14.5 0 0 1 0-9.4l-7.9-6.1a24 24 0 0 0 0 21.6l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.6-5.9c-2.1 1.4-4.9 2.3-8.3 2.3-6.3 0-11.6-4.1-13.5-9.8l-7.9 6.1C6.5 42.6 14.6 48 24 48z"/></svg><span id="lgGoT">Entrar com Google</span></button>
    <button type="button" class="lg-lk" id="lgOutra" hidden>Entrar com outra conta</button>
    <button type="button" class="lg-btn" id="lgLocal" hidden style="margin-top:10px">Usar sem login (dados só neste navegador)</button>
+   <div id="lgPrim" class="lg-guia" hidden style="margin:18px 0 0">
+    <p class="lg-gt">Primeiro acesso?</p>
+    <ol>
+     <li><b>Entre com sua conta Google</b> no botão acima.</li>
+     <li><b>Autorize o Google Drive.</b> Na tela do Google, <b>marque a caixa</b> do Google Drive ("ver, editar, criar e excluir apenas os arquivos do Google Drive que você usa com este app") e continue. Se aparecer o aviso de app não verificado, use "Avançado" e continue.</li>
+     <li><b>Escolha a base.</b> Se alguém já liberou uma base para você (você recebe um e-mail do Google), clique em <b>"Abrir base compartilhada comigo"</b> e selecione o arquivo da base. Só na primeira vez; depois ela abre direto.</li>
+     <li><b>Ainda sem acesso?</b> Depois de entrar, use <b>"Solicitar acesso"</b> para pedir a inclusão numa base ou a autorização para criar bases.</li>
+    </ol>
+   </div>
   </div>
   <div id="lgBase" hidden>
    <p><b id="lgOla">Escolha a base de dados</b></p>
@@ -2435,7 +2717,29 @@ $('stFile').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)Store.
    <div id="lgLista" class="lg-ls"></div>
    <button type="button" class="lg-btn" id="lgAbrir">Abrir base compartilhada comigo</button>
    <button type="button" class="lg-btn" id="lgNova" style="margin-top:10px" hidden>+ Criar nova base</button>
+   <div class="lg-pd"><p class="lg-txt" style="margin:0 0 8px">Não encontra sua base ou precisa criar uma?</p><button type="button" class="lg-btn" id="lgPedir">Solicitar acesso</button></div>
    <button type="button" class="lg-lk" id="lgSair2">Entrar com outra conta</button>
+  </div>
+  <div id="lgPede" hidden>
+   <p><b>Solicitar acesso</b></p>
+   <div class="lg-op" id="lgPdTipo"><label><input type="radio" name="lgPd" value="base" checked> Fazer parte de uma base</label><label id="lgPdCriaL"><input type="radio" name="lgPd" value="criar"> Poder criar bases</label></div>
+   <div id="lgPdBase">
+    <label class="lg-f" id="lgPdSelL">Base<select class="in" id="lgPdSel"></select></label>
+    <p class="lg-txt" id="lgPdResp" style="margin:-4px 0 10px"></p>
+    <label class="lg-f" id="lgPdParaL">E-mail de quem administra a base ou do fiscal da obra<input class="in" id="lgPdPara" type="email" placeholder="responsavel@gmail.com" autocomplete="off"></label>
+    <label class="lg-f">Obra (opcional)<input class="in" id="lgPdNome" maxlength="120" placeholder="Ex.: Reforma do hangar 2" autocomplete="off"></label>
+    <label class="lg-f">Como você vai atuar<select class="in" id="lgPdPapel"><option value="fiscal da obra">Fiscal da obra</option><option value="contratada (preenchimento do diário)">Contratada (preenchimento do diário)</option><option value="leitor (somente consulta)">Leitor (somente consulta)</option><option value="substituto do principal">Substituto do principal</option></select></label>
+   </div>
+   <div id="lgPdCria" hidden>
+    <p class="lg-txt" id="lgPdAdmTx"></p>
+    <label class="lg-f" id="lgPdAdmL">E-mail do administrador do site<input class="in" id="lgPdAdm" type="email" placeholder="administrador@gmail.com" autocomplete="off"></label>
+   </div>
+   <label class="lg-f">Mensagem (opcional)<textarea class="in" id="lgPdMsg" rows="2" placeholder="Ex.: sou o novo fiscal designado pela portaria nº…"></textarea></label>
+   <p class="lg-txt" style="margin:0 0 10px">O pedido sai do <b>seu e-mail</b>, já com as instruções de como liberar o acesso.</p>
+   <a class="lg-btn" id="lgPdGm" href="#" target="_blank" rel="noopener noreferrer">Escrever no Gmail</a>
+   <div class="lg-pd2"><a class="lg-btn" id="lgPdMail" href="#">Outro app de e-mail</a><button type="button" class="lg-btn" id="lgPdCp">Copiar texto</button></div>
+   <p class="lg-txt" id="lgPdOk" style="margin:10px 0 0"></p>
+   <button type="button" class="lg-lk" id="lgPdVolta">Voltar</button>
   </div>
   <div id="lgCria" hidden>
    <p><b>Nova base</b></p>
@@ -2482,7 +2786,7 @@ let startCb=null,started=false,user=null,token='',tokenExp=0,tc=null,pend=null,b
 root.classList.add('cf-lock');
 if(!CID){$('lgLocal').hidden=false;$('lgGo').hidden=true;$('lgP').textContent='O login com Google ainda não foi configurado neste endereço. Você pode testar usando apenas este navegador.'}
 const errMsg=m=>{$('lgErr').textContent=m||''};
-const tela=t=>{['lgEntrar','lgBase','lgCria','lgCriada'].forEach(id=>$(id).hidden=id!==t)};
+const tela=t=>{['lgEntrar','lgBase','lgCria','lgCriada','lgPede'].forEach(id=>$(id).hidden=id!==t)};
 const initials=n=>(String(n||'').trim().split(/\s+/).filter(Boolean).map(x=>x[0]).slice(0,2).join('')||'?').toUpperCase();
 const readHint=()=>{try{return JSON.parse(localStorage.getItem(H)||'null')}catch(e){return null}};
 function paintUser(){
@@ -2501,7 +2805,8 @@ async function initClient(){
   error_callback:e=>{const p=pend;pend=null;if(p)p.no(Object.assign(new Error((e&&e.message)||'Login cancelado.'),{code:(e&&e.type)||'popup'}))}});
  return tc;
 }
-function requestToken(prompt,hint){return initClient().then(c=>new Promise((ok,no)=>{pend={ok,no};const o={prompt};if(hint)o.hint=hint;c.requestAccessToken(o)})).then(r=>{token=r.access_token;tokenExp=Date.now()+(Number(r.expires_in)||3600)*1000-60000;guardaSessao();return token})}
+let GR='',FALTA=false;
+function requestToken(prompt,hint){return initClient().then(c=>new Promise((ok,no)=>{pend={ok,no};const o={prompt};if(hint)o.hint=hint;c.requestAccessToken(o)})).then(r=>{GR=String(r.scope||'');token=r.access_token;tokenExp=Date.now()+(Number(r.expires_in)||3600)*1000-60000;guardaSessao();return token})}
 async function ensureToken(){
  if(token&&Date.now()<tokenExp)return token;
  const t=await Promise.race([requestToken('',user&&user.email),new Promise((_,no)=>setTimeout(()=>no(Object.assign(new Error('Sessão do Google expirada.'),{code:'timeout'})),9000))]);
@@ -2627,17 +2932,27 @@ async function subir(id,obj){return(await api(UPL+'/'+id+'?uploadType=media&supp
 async function pasta(){const q=encodeURIComponent("mimeType='application/vnd.google-apps.folder' and appProperties has { key='app' and value='"+APP.id+"' } and 'me' in owners and trashed=false");
  const j=await(await api(DRV.slice(0,-1)+'?q='+q+'&fields=files(id)&pageSize=1')).json();if(j.files&&j.files[0])return j.files[0].id;
  const m=await(await api(DRV.slice(0,-1)+'?fields=id',{method:'POST',headers:JS_TYPE,body:JSON.stringify({name:PASTA,mimeType:'application/vnd.google-apps.folder',appProperties:{app:APP.id,tipo:'pasta'}})})).json();return m.id}
+async function syncRegPerm(id,emails){const P=(await(await api(DRV+id+'/permissions?supportsAllDrives=true&fields=permissions(id,emailAddress,role,type)')).json()).permissions||[],quer=new Set(limE(emails).filter(e=>e!==meu()));
+ for(const e of quer)if(!P.find(p=>p.type==='user'&&String(p.emailAddress||'').toLowerCase()===e))await api(DRV+id+'/permissions?supportsAllDrives=true&sendNotificationEmail=false',{method:'POST',headers:JS_TYPE,body:JSON.stringify({type:'user',role:'writer',emailAddress:e})});
+ for(const p of P)if(p.type==='user'&&p.role==='writer'&&!quer.has(String(p.emailAddress||'').toLowerCase()))await api(DRV+id+'/permissions/'+p.id+'?supportsAllDrives=true',{method:'DELETE'})}
 const limE=a=>[...new Set((a||[]).map(e=>String(e).trim().toLowerCase()).filter(Boolean))].sort();
 window.AdminSite={
  configurado:()=>!!CAD,
  pode:()=>souAdminSite(),
  /* lista legível (só o administrador lê: arquivo privado criado por ele) */
- async ler(){const c=await lerCadastro();if(!c||!c.privado)throw new Error('Não encontrei o cadastro do site.');const r=await api(DRV+c.privado+'?alt=media&supportsAllDrives=true');return await r.json()},
+ async ler(){const c=await lerCadastro();if(!c||!c.privado)throw new Error('Não encontrei o cadastro do site.');const r=await api(DRV+c.privado+'?alt=media&supportsAllDrives=true');const L=await r.json();try{if(!(cad&&cad.registro)){await this.garanteRegistro(L);window.dispatchEvent(new Event('registro-pronto'))}}catch(e){}return L},
+ /* lista pública das bases (nome e responsável): criada pelo administrador; quem pode criar bases recebe permissão de gravar nela */
+ async garanteRegistro(L){const c=await lerCadastro();if(!c||c.registro)return c&&c.registro;const pa=await pasta();
+  const r=await multipart({name:'Registro de bases do site.json',mimeType:'application/json',parents:[pa],appProperties:{app:APP.id,tipo:'registro'},description:'Lista das bases do '+APP.nome+' (nome e responsável), usada nos pedidos de acesso e para não repetir nomes. Não apague.'},JSON.stringify({app:APP.id,tipo:'registro',bases:[]}));
+  await api(DRV+r.id+'/permissions?supportsAllDrives=true',{method:'POST',headers:JS_TYPE,body:JSON.stringify({type:'anyone',role:'reader'})});
+  const pub=Object.assign({},c,{registro:r.id,saved:new Date().toISOString()});await subir(CAD,pub);cad=pub;
+  if(L)try{await syncRegPerm(r.id,limE([].concat(L.admins||[],L.criadores||[])))}catch(e){}return r.id},
  async salvar(L){const c=await lerCadastro();if(!c||!c.privado)throw new Error('Não encontrei o cadastro do site.');
-  L={admins:limE(L.admins),criadores:limE(L.criadores)};if(!L.admins.includes(meu()))L.admins.push(meu());
-  await subir(c.privado,{app:APP.id,tipo:'cadastro-privado',admins:L.admins,criadores:L.criadores,saved:new Date().toISOString()});
-  const pub={app:APP.id,tipo:'cadastro',privado:c.privado,admins:await Promise.all(L.admins.map(hashE)),criadores:await Promise.all(L.criadores.map(hashE)),saved:new Date().toISOString()};
-  await subir(CAD,pub);cad=pub;return L},
+  const ct=('contato' in L)?String(L.contato||'').trim().toLowerCase():String(c.contato||'');
+  L={admins:limE(L.admins),criadores:limE(L.criadores),contato:ct};if(!L.admins.includes(meu()))L.admins.push(meu());
+  await subir(c.privado,{app:APP.id,tipo:'cadastro-privado',admins:L.admins,criadores:L.criadores,contato:ct,saved:new Date().toISOString()});
+  const pub={app:APP.id,tipo:'cadastro',privado:c.privado,admins:await Promise.all(L.admins.map(hashE)),criadores:await Promise.all(L.criadores.map(hashE)),contato:ct,registro:c.registro||undefined,saved:new Date().toISOString()};
+  await subir(CAD,pub);cad=pub;if(c.registro)try{await syncRegPerm(c.registro,L.admins.concat(L.criadores))}catch(e){}return L},
  /* primeira configuração: cria os dois arquivos e devolve o identificador para o config.js */
  async configurar(criadores){if(CAD)throw new Error('O cadastro do site já está configurado.');const pa=await pasta();const lim=limE(criadores);
   const pr=await multipart({name:'Cadastro do site (privado).json',mimeType:'application/json',parents:[pa],appProperties:{app:APP.id,tipo:'cadastro-privado'}},JSON.stringify({app:APP.id,tipo:'cadastro-privado',admins:[meu()],criadores:lim}));
@@ -2662,7 +2977,9 @@ $('lgLista').addEventListener('click',e=>{const b=e.target.closest('[data-base]'
 async function signIn(hint){
  errMsg('');$('lgGo').disabled=true;$('lgGoT').textContent='Conectando…';
  try{
-  await requestToken(hint?'':'select_account',hint||undefined);
+  await requestToken(FALTA?'consent':hint?'':'select_account',hint||undefined);
+  if(GR&&!/auth\/drive\.file/.test(GR)){FALTA=true;token=null;try{sessionStorage.removeItem(SS)}catch(x){}throw new Error('Faltou autorizar o Google Drive. Clique de novo em "Entrar com Google" e, na tela do Google, marque a caixa do Google Drive ("ver, editar, criar e excluir apenas os arquivos do Google Drive que você usa com este app"). Sem ela o site não consegue abrir a base.')}
+  FALTA=false;
   const p=await(await fetch('https://www.googleapis.com/oauth2/v3/userinfo',{headers:{Authorization:'Bearer '+token}})).json();
   if(!p||!p.sub)throw new Error('Não consegui identificar sua conta.');
   user={sub:p.sub,email:p.email||'',name:p.name||p.email||'',picture:/^https:\/\//.test(p.picture||'')?p.picture:''};
@@ -2714,10 +3031,13 @@ async function criarBase(){
  $('lgCriar').disabled=true;
  try{
   if(!(await podeCriar()))throw Object.assign(new Error(''),{msg:'Seu e-mail não está autorizado a criar bases. Peça ao administrador do site.'});
+  const R=await lerRegistro(true),dp=nomeUsado(nome,R);if(dp)throw Object.assign(new Error(''),{msg:'Já existe uma base chamada "'+dp.nome+'". Escolha outro nome (por exemplo, acrescente a unidade ou o ano).'});
+  if(R){try{await acessoRegistro(R,()=>errMsg('Na janela do Google Drive, confirme o arquivo "Registro de bases do site". Isso só é pedido na primeira vez.'))}catch(x){throw Object.assign(new Error(''),{msg:x.message})}errMsg('')}
   const dados=usaB?JSON.parse(JSON.stringify(BKP)):(typeof vazio==='function'?vazio():{});
   if(usaB&&Array.isArray(dados.usuarios))dados.usuarios.forEach(u=>{u.pendente=true});
   const pa=await pasta();
   const m=await multipart({name:PFX+nome+'.json',mimeType:'application/json',parents:[pa],appProperties:{app:APP.id,tipo:'base',nome},description:'Base de dados do '+APP.nome+'. Compartilhada com a equipe pelo próprio site.'},JSON.stringify({v:1,app:APP.id,saved:new Date().toISOString(),dados}));
+  if(R)try{await gravaRegistro(L=>L.filter(b=>b.id!==m.id).concat([itemReg(m.id,nome)]))}catch(x){}
   $('lgDrive').href='https://drive.google.com/file/d/'+encodeURIComponent(m.id)+'/view';
   tela('lgCriada');$('lgSeguir').onclick=()=>usarBase(m);
  }catch(e){errMsg(e&&e.msg||('Não consegui criar o arquivo no seu Drive'+(e&&e.message?' ('+e.message+')':'')+'.'))}
@@ -2729,10 +3049,68 @@ $('lgGo').onclick=()=>signIn(null);
 $('lgLocal').onclick=()=>{user=null;enter(null)};
 $('lgAbrir').onclick=abrirPicker;
 $('lgCriar').onclick=criarBase;
-window.excluirBase=async()=>{if(!user||!base||!ehDono())throw new Error('Só o dono da base pode excluí-la.');await api(DRV+encodeURIComponent(base.id)+'?supportsAllDrives=true',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});try{localStorage.removeItem(ck());localStorage.removeItem(ck()+'_pend');localStorage.removeItem(HB+'_'+user.sub)}catch(e){}base=null;try{sessionStorage.setItem(TR,'1');const ss=JSON.parse(sessionStorage.getItem(SS)||'null');if(ss){ss.base=null;sessionStorage.setItem(SS,JSON.stringify(ss))}}catch(e){}location.reload()};
+window.excluirBase=async()=>{if(!user||!base||!ehDono())throw new Error('Só o dono da base pode excluí-la.');try{await gravaRegistro(L=>L.filter(b=>b.id!==base.id))}catch(x){}await api(DRV+encodeURIComponent(base.id)+'?supportsAllDrives=true',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({trashed:true})});try{localStorage.removeItem(ck());localStorage.removeItem(ck()+'_pend');localStorage.removeItem(HB+'_'+user.sub)}catch(e){}base=null;try{sessionStorage.setItem(TR,'1');const ss=JSON.parse(sessionStorage.getItem(SS)||'null');if(ss){ss.base=null;sessionStorage.setItem(SS,JSON.stringify(ss))}}catch(e){}location.reload()};
 window.trocarBase=async()=>{try{await Store.flush()}catch(e){}try{sessionStorage.setItem(TR,'1');const ss=JSON.parse(sessionStorage.getItem(SS)||'null');if(ss){ss.base=null;sessionStorage.setItem(SS,JSON.stringify(ss))}}catch(e){}location.reload()};
 $('lgSair2').onclick=()=>{try{localStorage.removeItem(H);sessionStorage.removeItem(SS)}catch(e){}location.reload()};
+
+/* ---- registro de bases do site (09/12): lista pública com o nome e o responsável de cada base, para os pedidos de acesso e para não repetir nomes ---- */
+const nrmNome=t=>String(t||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+let REG=null;
+async function lerRegistro(forca){if(REG&&!forca)return REG;const c=await lerCadastro();const id=c&&c.registro;if(!id)return null;let j=null;
+ if(KEY){try{const r=await fetch(DRV+encodeURIComponent(id)+'?alt=media&supportsAllDrives=true&key='+encodeURIComponent(KEY),{cache:'no-store'});if(r.ok)j=await r.json()}catch(e){}}
+ if(!j&&token){try{j=await(await api(DRV+encodeURIComponent(id)+'?alt=media&supportsAllDrives=true')).json()}catch(e){}}
+ REG={id,bases:j&&Array.isArray(j.bases)?j.bases:[]};return REG}
+const nomeUsado=(nome,R,exceto)=>{const k=nrmNome(nome);return(R?R.bases:[]).concat(BASES.map(m=>({id:m.id,nome:deMeta(m).nome}))).find(b=>b.id!==exceto&&nrmNome(b.nome)===k)||null};
+/* o Google só deixa este app gravar num arquivo de outra pessoa depois que o usuário o escolhe uma vez no seletor do Drive */
+async function liberaArquivo(id,titulo){if(!KEY||!APPID)throw new Error('Falta configurar googleApiKey e googleAppId em config.js.');
+ await carregaScript('https://apis.google.com/js/api.js',()=>window.gapi&&gapi.load);
+ await new Promise((ok,no)=>{setTimeout(()=>no(new Error('A janela do Google Drive não carregou. Verifique a conexão ou desative bloqueadores para este site.')),16000);gapi.load('picker',{callback:ok,onerror:()=>no(new Error('O Google não liberou a janela de escolha de arquivos.'))})});
+ await ensureToken();const P=google.picker,v=new P.DocsView(P.ViewId.DOCS).setFileIds(id).setMode(P.DocsViewMode.LIST);
+ return await new Promise(ok=>{new P.PickerBuilder().setAppId(APPID).setOAuthToken(token).setDeveloperKey(KEY).setLocale('pt-BR').setTitle(titulo).addView(v)
+  .setCallback(r=>{const ac=r[P.Response.ACTION];if(ac===P.Action.PICKED)ok(true);else if(ac===P.Action.CANCEL||ac==='error')ok(false)}).build().setVisible(true)})}
+/* confere se pode gravar no registro; se o app ainda não tem acesso ao arquivo, pede a confirmação no seletor (só na primeira vez) */
+async function acessoRegistro(R,aviso){const t=async()=>{try{const m=await(await api(DRV+encodeURIComponent(R.id)+'?fields=id,capabilities(canEdit)&supportsAllDrives=true')).json();return m.capabilities&&m.capabilities.canEdit?'ok':'sem'}catch(e){if(e.status===404||e.status===403)return'nao';throw e}};
+ let s=await t();if(s==='nao'){if(aviso)aviso();const ok=await liberaArquivo(R.id,'Confirme o arquivo "Registro de bases do site" (só na primeira vez)');if(!ok)throw new Error('Sem a confirmação do arquivo "Registro de bases do site", a base não entra na lista do site.');s=await t()}
+ if(s!=='ok')throw new Error('Seu e-mail ainda não tem permissão para gravar na lista de bases do site. Peça ao administrador do site para abrir Configurações › "Quem pode criar bases" e salvar a lista.');}
+async function gravaRegistro(fn){const R=await lerRegistro(true);if(!R)return false;const b=fn(R.bases.slice());await subir(R.id,{app:APP.id,tipo:'registro',bases:b,saved:new Date().toISOString()});R.bases=b;return true}
+const itemReg=(id,nome)=>({id,nome,dono:meu(),donoNome:String(user&&user.name||''),em:new Date().toISOString()});
+window.RegBase={
+ async estado(){const R=await lerRegistro(true);if(!R)return{configurado:false};const bi=base,e=bi&&R.bases.find(b=>b.id===bi.id);return{configurado:true,registrada:!!e,nome:bi&&(bi.nome||''),dup:bi&&!e?nomeUsado(bi.nome,R,bi.id):null}},
+ async registrar(){const R=await lerRegistro(true);if(!R)throw new Error('A lista de bases do site ainda não foi criada pelo administrador.');if(!base)throw new Error('Nenhuma base aberta.');
+  const d=nomeUsado(base.nome,R,base.id);if(d)throw new Error('Já existe na lista uma base chamada "'+d.nome+'". Para registrar esta, ela precisaria de outro nome.');
+  await acessoRegistro(R);await gravaRegistro(L=>L.filter(b=>b.id!==base.id).concat([itemReg(base.id,base.nome||'')]));return true}
+};
 const h=readHint();
+$('lgPrim').hidden=!(CID&&!(h&&h.email));
+/* pedido de acesso (09/12): a uma base (vai para o responsável) ou para criar bases (vai para o administrador do site) */
+const SITE=location.origin+location.pathname;
+let PD_ADM='';
+const pdTipo=()=>document.querySelector('[name="lgPd"]:checked').value;
+let PD_REG=null;
+async function abrePedido(){tela('lgPede');errMsg('');$('lgPdOk').textContent='';
+ $('lgPdSel').innerHTML='<option value="">Carregando a lista de bases…</option>';PD_REG=null;
+ lerRegistro(true).then(R=>{PD_REG=R;const meus=new Set(BASES.map(m=>m.id)),L=R?R.bases.filter(b=>!meus.has(b.id)).sort((a,b)=>String(a.nome).localeCompare(String(b.nome),'pt-BR')):[];
+  $('lgPdSelL').hidden=!R;$('lgPdSel').innerHTML=R?'<option value="">Escolha a base…</option>'+L.map(b=>'<option value="'+esc(b.id)+'">'+esc(b.nome)+'</option>').join('')+'<option value="_outra">Minha base não está na lista</option>':'';pintaPedido()}).catch(()=>{$('lgPdSelL').hidden=true;pintaPedido()});
+const pc=await podeCriar();$('lgPdCriaL').hidden=pc;if(pc)document.querySelector('[name="lgPd"][value="base"]').checked=true;
+ const c=await lerCadastro();PD_ADM=String((c&&c.contato)||PRINC||'').toLowerCase();
+ $('lgPdAdmTx').innerHTML=PD_ADM?'O pedido vai para o administrador do site: <b>'+esc(PD_ADM)+'</b>.':'Informe o e-mail do administrador do site (quem publicou o site na sua organização).';$('lgPdAdmL').hidden=!!PD_ADM;pintaPedido()}
+function textoPedido(){const nm=user.name&&user.name!==user.email?user.name:'',msg=$('lgPdMsg').value.trim(),eu='\n\nMeu e-mail Google: '+user.email+(nm?'\nNome: '+nm:'')+(msg?'\n\n'+msg:'');
+ if(pdTipo()==='criar')return{para:PD_ADM||$('lgPdAdm').value.trim(),su:'Pedido de autorização para criar bases – '+APP.nome,
+  co:'Olá,\n\nPeço autorização para criar bases de dados no site '+APP.nome+' ('+SITE+').'+eu+'\n\nComo liberar: entre no site, abra Configurações › "Quem pode criar bases" e adicione o e-mail acima como "Pode criar bases". No meu próximo acesso aparecerá a opção "+ Criar nova base".\n\nObrigado.'};
+ const bs=selBase(),ob=$('lgPdNome').value.trim(),nb=bs?bs.nome:'',pp=$('lgPdPapel').value,sub=/substituto|leitor/.test(pp);
+ return{para:bs?bs.dono:$('lgPdPara').value.trim(),su:'Pedido de acesso'+(nb?' à base '+nb:'')+(ob?' – '+ob:'')+' – '+APP.nome,
+  co:'Olá,\n\nPeço acesso '+(nb?'à base "'+nb+'"':'à base de dados')+(ob?', obra "'+ob+'",':'')+' no site '+APP.nome+' ('+SITE+'), como '+pp+'.'+eu+'\n\nComo liberar: entre no site, abra a base e '+(sub?'use Configurações › "Acessos desta base", escolhendo '+(/substituto/.test(pp)?'"Substituto"':'"Leitor"'):'adicione o e-mail acima no quadro "Equipe da obra" (em Dados da obra), como '+(/contratada/.test(pp)?'Contratada':'Fiscal'))+'. O site compartilha o arquivo da base e o Google me envia o convite; depois eu entro no site e uso "Abrir base compartilhada comigo".\n\nObrigado.'}}
+const selBase=()=>{const v=$('lgPdSel').value;return PD_REG&&v&&v!=='_outra'?PD_REG.bases.find(b=>b.id===v)||null:null};
+function pintaPedido(){const cr=pdTipo()==='criar';$('lgPdBase').hidden=cr;$('lgPdCria').hidden=!cr;
+ const lista=!$('lgPdSelL').hidden&&!!PD_REG,bs=selBase();$('lgPdParaL').hidden=lista&&$('lgPdSel').value!=='_outra';$('lgPdResp').hidden=!bs;if(bs)$('lgPdResp').innerHTML='O pedido vai para o responsável pela base: <b>'+esc(bs.donoNome?bs.donoNome+' ('+bs.dono+')':bs.dono)+'</b>.';
+ const t=textoPedido(),ok=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(t.para);
+ $('lgPdGm').href=ok?'https://mail.google.com/mail/?view=cm&fs=1&authuser='+encodeURIComponent(user.email)+'&to='+encodeURIComponent(t.para)+'&su='+encodeURIComponent(t.su)+'&body='+encodeURIComponent(t.co):'#';
+ $('lgPdMail').href=ok?'mailto:'+encodeURIComponent(t.para)+'?subject='+encodeURIComponent(t.su)+'&body='+encodeURIComponent(t.co):'#';
+ ['lgPdGm','lgPdMail'].forEach(id=>{$(id).classList.toggle('lg-off',!ok);$(id).setAttribute('aria-disabled',String(!ok))})}
+$('lgPedir').onclick=abrePedido;$('lgPdVolta').onclick=()=>{tela('lgBase');errMsg('')};
+$('lgPede').addEventListener('input',pintaPedido);$('lgPede').addEventListener('change',pintaPedido);
+['lgPdGm','lgPdMail'].forEach(id=>$(id).addEventListener('click',e=>{if($(id).classList.contains('lg-off')){e.preventDefault();errMsg(pdTipo()==='criar'?'Informe o e-mail do administrador do site.':!$('lgPdSelL').hidden&&$('lgPdSel').value!=='_outra'?'Escolha a base.':'Informe o e-mail de quem administra a base ou do fiscal da obra.');return}errMsg('');$('lgPdOk').textContent='Envie o e-mail que abriu. Quando liberarem, o Google manda um aviso; então volte aqui e entre de novo.'}));
+$('lgPdCp').onclick=async()=>{const t=textoPedido();try{await navigator.clipboard.writeText((t.para?'Para: '+t.para+'\n':'')+'Assunto: '+t.su+'\n\n'+t.co);errMsg('');$('lgPdOk').textContent='Texto copiado. Cole num e-mail ou mensagem para o responsável.'}catch(x){errMsg('Não consegui copiar automaticamente.')}};
 if(CID&&h&&h.email){$('lgGoT').textContent='Continuar como '+h.email;$('lgGo').onclick=()=>signIn(h.email);$('lgOutra').hidden=false;$('lgOutra').onclick=()=>{try{localStorage.removeItem(H)}catch(e){}$('lgGoT').textContent='Entrar com Google';$('lgGo').onclick=()=>signIn(null);$('lgOutra').hidden=true;signIn(null)}}
 window.CFAuth={
  ready(cb){startCb=cb;if(started)cb()},
