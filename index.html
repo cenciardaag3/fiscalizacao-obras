@@ -1851,7 +1851,7 @@ $('obGantt').addEventListener('click',e=>{const b=e.target.closest('[data-gab]')
 
 /* ===== Aditivos: importa a nova planilha, aponta as diferenças e o fiscal corrige pontualmente ===== */
 function lePlanilhaTx(tx){const L=[],ign=[],G={};String(tx||'').split(/\r?\n/).forEach((ln,n)=>{if(!ln.trim())return;const c=ln.split('\t').map(x=>x.trim());
- if(c.length<6){if(c[0]&&c[1]&&/^\d/.test(c[0]))G[c[0]]=c[1];ign.push(n+1);return}const qtd=lerNum(c[3]),pu=lerNum(c[4]),tot=lerNum(c[5]);if(!c[0]||!Number.isFinite(qtd)||!Number.isFinite(tot)){if(c[0]&&c[1]&&!Number.isFinite(qtd))G[c[0]]=c[1];ign.push(n+1);return}
+ if(c.length<6){if(c[0]&&c[1]&&/\d/.test(c[0]))G[c[0]]=c[1];ign.push(n+1);return}const qtd=lerNum(c[3]),pu=lerNum(c[4]),tot=lerNum(c[5]);if(!c[0]||!Number.isFinite(qtd)||!Number.isFinite(tot)){if(c[0]&&c[1]&&!Number.isFinite(qtd))G[c[0]]=c[1];ign.push(n+1);return}
  L.push({cod:c[0],desc:c[1],un:c[2],qtd,pu:Number.isFinite(pu)?pu:tot/(qtd||1),total:tot,adm:/administra[cç][aã]o local/i.test(c[1])})});const vis={},dup=[];L.forEach(i=>{const k=i.cod;vis[k]=(vis[k]||0)+1;if(vis[k]>1){i.cod=k+' ('+vis[k]+')';dup.push(i.cod)}});return{L,ign,dup,G}}
 const aditivosDa=oid=>(DADOS.aditivos||[]).filter(a=>a.obra===oid).sort((a,b)=>String(a.data).localeCompare(String(b.data))||String(a.alterado).localeCompare(String(b.alterado)));
 const r2=v=>Math.round(v*100)/100;
@@ -2254,7 +2254,7 @@ async function lePdfOrcamento(pdf){
    Cabeçalho: Item · Descrição · Total Por Etapa · 30 DIAS · 60 DIAS …; cada etapa/subetapa tem uma linha de % acima do código e uma de R$ abaixo. */
 async function leCffPdf(pdf){
  const nrm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
- const reCod=/^\d{1,3}(\.\d{1,3})*$/,num=s=>+String(s).replace(/\./g,'').replace(',','.');
+ const reCod=/^([A-Za-z]{2,8}\.)?\d{1,3}(\.\d{1,3})*$/,num=s=>+String(s).replace(/\./g,'').replace(',','.');
  const out=[],por={};let per=null,totCol=null;
  for(let p=1;p<=pdf.numPages;p++){const pg=await pdf.getPage(p),tc=await pg.getTextContent();
   const it=tc.items.filter(i=>String(i.str).trim()).map(i=>({s:String(i.str).replace(/\s+/g,' ').trim(),x:i.transform[4],y:i.transform[5],w:i.width}));
@@ -2272,7 +2272,7 @@ async function leCffPdf(pdf){
    if(!q)return;if(q.k==='t')best.total=num(v.s);else best.meses[q.k]+=num(v.s)})}
  out.forEach(o=>{if(o.total==null)o.total=o.meses.reduce((s,v)=>s+v,0);delete o._y;delete o._p});
  if(!per)return{erro:'Não achei o cabeçalho do cronograma (Item · Descrição · Total · 30 DIAS · 60 DIAS …).'};
- const etapas=out.filter(e=>!e.cod.includes('.')),totalGeral=Math.round(etapas.reduce((s,e)=>s+(e.total||0),0)*100)/100;
+ const etapas=out.filter(e=>!e.cod.replace(/^[A-Za-z]{2,8}\./,'').includes('.')),totalGeral=Math.round(etapas.reduce((s,e)=>s+(e.total||0),0)*100)/100;
  return{linhas:out,periodos:per.map(q=>q.d),totalGeral}}
 
 /* ===== Gerar cronograma básico (05/12): tarefas a partir dos grupos do orçamento e, se houver, do cronograma físico-financeiro (CFF) ===== */
